@@ -27,15 +27,24 @@ export function waHref(subject = '', format = '') {
  * ('' for none). Until a number is set, the plain href written in the HTML is left as it is.
  */
 export function applyWhatsApp(root = document) {
+  const shown = String(CONFIG.whatsappDisplay || '').trim()
+  if (shown) root.querySelectorAll('[data-wa-text]').forEach((el) => { el.textContent = shown })
   if (!hasNumber()) return
   root.querySelectorAll('a[data-wa]').forEach((a) => { a.href = waHref(a.dataset.wa) })
 }
 
-/** Fills <a data-link="instagram|youtube|email"> from the config, where a value is set. */
+/**
+ * Fills <a data-link="instagram|youtube|email"> from the config. Anything marked
+ * data-needs="instagram|youtube|email" stays hidden until that value is set, so no
+ * placeholder link is ever shown. <a data-link-text> also shows the value as its text.
+ */
 export function applyLinks(root = document) {
+  const value = (kind) => String(CONFIG.links?.[kind] || '').trim()
+  root.querySelectorAll('[data-needs]').forEach((el) => { el.hidden = !value(el.dataset.needs) })
   root.querySelectorAll('a[data-link]').forEach((a) => {
-    const value = CONFIG.links[a.dataset.link]
-    if (!value) return
-    a.href = a.dataset.link === 'email' ? `mailto:${value}` : value
+    const v = value(a.dataset.link)
+    if (!v) return
+    a.href = a.dataset.link === 'email' ? `mailto:${v}` : v
+    if (a.hasAttribute('data-link-text')) a.textContent = v
   })
 }

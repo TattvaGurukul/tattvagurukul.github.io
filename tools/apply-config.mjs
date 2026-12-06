@@ -6,11 +6,13 @@
  *   node tools/apply-config.mjs           (run from the site folder; needs Node 18+, no packages)
  *
  * It updates, in every .html file plus sitemap.xml and robots.txt:
- *   · the domain (canonical, Open Graph, JSON-LD, sitemap, robots) → CONFIG.siteUrl
+ *   · the site address (canonical, Open Graph, JSON-LD, sitemap, robots) → CONFIG.siteUrl
  *   · every <a data-wa="…">            → https://wa.me/<number>?text=<message>
- *   · every <a data-link="instagram|youtube|email"> → CONFIG.links
- * Values still empty in content.js are left as they are. Safe to run again at any time.
- * This is a one-off editing helper, not a build step: the site never needs it to run.
+ *   · every <a data-link="instagram|youtube|email"> → CONFIG.links ("#" while a link is empty)
+ *   · every element with data-needs="instagram|youtube|email" → hidden while that link is empty
+ *   · <a data-link-text> → the email address as its text; <… data-wa-text> → CONFIG.whatsappDisplay
+ *   · 404.html: its root paths ("/" on a domain, "/repo/" on GitHub Pages) follow the path of siteUrl
+ * Safe to run again at any time. This is an editing helper, not a build step: the site never needs it.
  */
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -23,23 +25,33 @@ const { CONFIG } = await import('data:text/javascript;charset=utf-8,' + encodeUR
 const digits = String(CONFIG.whatsappNumber || '').replace(/\D/g, '')
 const siteUrl = String(CONFIG.siteUrl || '').replace(/\/+$/, '')
 const escapeAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+const escapeText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+const linkValue = (kind) => String(CONFIG.links?.[kind] || '').trim()
 
 function waHref(subject) {
   const text = subject ? CONFIG.whatsappText.replace('Subject: __', `Subject: ${subject}`) : CONFIG.whatsappText
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`
 }
 function linkHref(kind) {
-  const value = CONFIG.links?.[kind]
-  if (!value) return null
+  const value = linkValue(kind)
+  if (!value) return '#'
   return kind === 'email' ? `mailto:${value}` : value
 }
 
-// The domain now in the pages: read from index.html's og:url.
+// The site address now in the pages, path included: index.html's og:url without its last slash.
 const index = readFileSync(join(root, 'index.html'), 'utf8')
-const oldSite = (index.match(/<meta property="og:url" content="(https?:\/\/[^/"]+)/) || [])[1]
+const oldSite = ((index.match(/<meta property="og:url" content="(https?:\/\/[^"]+)"/) || [])[1] || '').replace(/\/+$/, '')
+// 404.html can be served at any depth, so it uses root paths.
+const basePath = (() => { try { return new URL(siteUrl + '/').pathname } catch { return '/' } })()
 
 function setHref(tag, href) {
   return /\shref="[^"]*"/.test(tag) ? tag.replace(/\shref="[^"]*"/, ` href="${escapeAttr(href)}"`) : tag
+}
+function setHidden(tag, hide) {
+  const has = /\shidden(?=[\s>])/.test(tag)
+  if (hide && !has) return tag.replace(/>$/, ' hidden>')
+  if (!hide && has) return tag.replace(/\shidden(?=[\s>])/, '')
+  return tag
 }
 
 let changed = 0
@@ -57,12 +69,25 @@ for (const file of files) {
       const wa = tag.match(/\sdata-wa="([^"]*)"/)
       if (wa && digits.length >= 8) return setHref(tag, waHref(wa[1]))
       const link = tag.match(/\sdata-link="([a-z]+)"/)
-      if (link) {
-        const href = linkHref(link[1])
-        if (href) return setHref(tag, href)
-      }
+      if (link) return setHref(tag, linkHref(link[1]))
       return tag
     })
+    // Whatever needs a link that is still empty stays hidden; it shows once the link is set.
+    text = text.replace(/<[a-z]+\b[^>]*\sdata-needs="([a-z]+)"[^>]*>/g, (tag, kind) => setHidden(tag, !linkValue(kind)))
+    // Contact details shown as text.
+    const email = linkValue('email')
+    if (email) text = text.replace(/(<a\b[^>]*\sdata-link-text[^>]*>)[^<]*(<\/a>)/g, (m, open, close) => open + escapeText(email) + close)
+    const shown = String(CONFIG.whatsappDisplay || '').trim()
+    if (shown) text = text.replace(/(<([a-z]+)\b[^>]*\sdata-wa-text[^>]*>)[^<]*(<\/\2>)/g, (m, open, tagName, close) => open + escapeText(shown) + close)
+    // 404.html: move every root path to the base path of siteUrl.
+    if (file === '404.html') {
+      const old = (text.match(/<meta name="tg-base" content="([^"]*)">/) || [])[1]
+      if (old && old !== basePath) {
+        text = text
+          .replace(/\s(href|src)="([^"]*)"/g, (m, attr, v) => (v.startsWith(old) ? ` ${attr}="${basePath}${v.slice(old.length)}"` : m))
+          .replace(`<meta name="tg-base" content="${old}">`, `<meta name="tg-base" content="${basePath}">`)
+      }
+    }
   }
 
   if (text !== before) {
@@ -74,6 +99,6 @@ for (const file of files) {
 
 const missing = []
 if (digits.length < 8) missing.push('whatsappNumber')
-for (const k of ['instagram', 'youtube', 'email']) if (!CONFIG.links?.[k]) missing.push(`links.${k}`)
+for (const k of ['instagram', 'youtube', 'email']) if (!linkValue(k)) missing.push(`links.${k} (its links stay hidden)`)
 if (!siteUrl || /\.example$/.test(siteUrl)) missing.push('siteUrl (still the placeholder)')
 console.log(`\n${changed} file(s) updated.` + (missing.length ? `\nStill to fill in js/content.js: ${missing.join(', ')}` : '\nAll settings applied.'))

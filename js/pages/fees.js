@@ -1,6 +1,6 @@
 // fees.html: class format switch (One-on-one | Small group) and INR / USD / CAD switch.
 // Prices come from content.js as prices[format][plan][currency]; a missing one reads "Ask for fees".
-// Motion from transitions.dev: Tabs sliding (the switch), Number pop-in (prices), Accordion (FAQ).
+// Motion from transitions.dev: Tabs sliding (the switches), Number pop-in (prices). The FAQ accordion is in ../accordion.js.
 import { CONFIG } from '../content.js'
 
 const CURRENCIES = ['INR', 'USD', 'CAD']
@@ -8,6 +8,10 @@ const LOCALE = { INR: 'en-IN', USD: 'en-US', CAD: 'en-CA' }
 const FORMATS = ['oneOnOne', 'group']
 const STORE = 'tg-currency'
 const STORE_FORMAT = 'tg-format'
+const CAPTIONS = {
+  oneOnOne: "One-on-one: personal attention, fully at your child's pace, with flexible timing.",
+  group: "Small group: up to 4 kids of a similar grade and level. More interactive, with a lower fee per child.",
+}
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const ms = (name, fallback) => {
@@ -120,31 +124,6 @@ function initPill(toggle) {
   return place
 }
 
-/**
- * Accordion on the native <details>: it still opens and closes itself without JS, and keeps its
- * built-in keyboard and screen reader behaviour. With JS, data-open drives the grow / shrink, and
- * closing waits for the panel to shrink before the <details> really closes.
- */
-function initAccordion(main) {
-  for (const d of main.querySelectorAll('details.t-acc')) {
-    d.dataset.open = String(d.open)
-    d.querySelector('summary')?.addEventListener('click', (e) => {
-      e.preventDefault()
-      clearTimeout(d._closing)
-      if (d.dataset.open === 'true') {
-        d.dataset.open = 'false'
-        d._closing = setTimeout(() => { d.open = false }, reduced() ? 0 : ms('--acc-collapse', 250))
-      } else {
-        d.open = true
-        void d.offsetHeight // render the closed panel first, so it grows from 0
-        d.dataset.open = 'true'
-      }
-    })
-    // Opened or closed some other way (find in page, for example): follow along.
-    d.addEventListener('toggle', () => { d.dataset.open = String(d.open) })
-  }
-}
-
 /** Shows a switch, checks the current value, and calls onChange with each new one. */
 function initSwitch(toggle, value, onChange) {
   toggle.hidden = false
@@ -162,8 +141,6 @@ const load = (key) => { try { return localStorage.getItem(key) } catch { return 
 const save = (key, v) => { try { localStorage.setItem(key, v) } catch {} }
 
 export function init(main) {
-  initAccordion(main)
-
   const anyPrice = FORMATS.some((fmt) =>
     Object.values(CONFIG.prices?.[fmt] || {}).some((plan) => CURRENCIES.some((c) => isPrice(plan?.[c]))))
   const savedCurrency = load(STORE)
@@ -171,11 +148,14 @@ export function init(main) {
   let currency = CURRENCIES.includes(savedCurrency) ? savedCurrency : (CURRENCIES.includes(CONFIG.defaultCurrency) ? CONFIG.defaultCurrency : 'INR')
   let format = FORMATS.includes(savedFormat) ? savedFormat : (FORMATS.includes(CONFIG.defaultFormat) ? CONFIG.defaultFormat : 'oneOnOne')
 
+  const caption = main.querySelector('[data-format-caption]')
+  const describe = () => { if (caption) caption.textContent = CAPTIONS[format] }
   render(main, format, currency, false)
-  if (!anyPrice) return // nothing to switch between: every plan reads "Ask for fees"
+  describe()
 
+  // The format switch always shows: it also says what each format is. Currency only once a price exists.
   const formatToggle = main.querySelector('[data-format]')
   const currencyToggle = main.querySelector('[data-currency]')
-  if (formatToggle) initSwitch(formatToggle, format, (v) => { format = v; save(STORE_FORMAT, v); render(main, format, currency, true) })
-  if (currencyToggle) initSwitch(currencyToggle, currency, (v) => { currency = v; save(STORE, v); render(main, format, currency, true) })
+  if (formatToggle) initSwitch(formatToggle, format, (v) => { format = v; save(STORE_FORMAT, v); describe(); render(main, format, currency, true) })
+  if (currencyToggle && anyPrice) initSwitch(currencyToggle, currency, (v) => { currency = v; save(STORE, v); render(main, format, currency, true) })
 }

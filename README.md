@@ -5,7 +5,7 @@ Plain HTML, CSS and JavaScript (ES modules). No framework, no npm packages and n
 the folder is the website.
 
 ```
-index.html  courses.html  story.html  about.html  fees.html  book.html  privacy.html  404.html
+index.html  courses.html  about.html  story.html (redirects to about.html)  fees.html  book.html  privacy.html  404.html
 css/styles.css              the one stylesheet (colours and fonts at the top)
 js/content.js               ← your settings: WhatsApp, links, prices, Formspree, domain
 js/main.js                  menu, page swaps, WhatsApp links, fade-up, card tilt
@@ -93,26 +93,21 @@ Drop your files in with **exactly these names** and they are used everywhere:
 
 | File | Used for | Placeholder size |
 |---|---|---|
-| `assets/brand/logo-emblem-160.png` | header logo (shown at 52×52) | 160×160, transparent |
-| `assets/brand/logo-emblem.png` | home page hero | 640×640, transparent |
-| `assets/brand/logo-footer.png` | footer logo (shown 168 px wide, rounded) | 480×390 |
+| `assets/brand/logo-emblem-160.png` + `.webp` | header logo (shown at 52×52) | 160×160, transparent |
+| `assets/brand/logo-emblem.png` + `logo-emblem.webp` (640) + `logo-emblem-400.webp` | home page hero | 640×640, transparent |
+| `assets/brand/logo-footer.png` + `.webp` | footer logo (shown 220 px wide, rounded) | 480×390 |
 | `assets/brand/logo-main.png` | structured data for Google | 512×512 |
 | `assets/img/og-image.png` | link previews (WhatsApp, social) | 1200×630 |
-| `assets/brand/reference/concept-2.png`, `concept-3.png` | design references only, not used on the pages | |
 
-These are cropped from the logo files in `assets/img/` (`Tattva Gurukul logo - *.png`). Icons made from `Tattva Gurukul - Instagram profile picture.png` (re-make them from your real one, for example at
-<https://realfavicongenerator.net>, and keep the names): `assets/brand/favicon-32.png`,
-`assets/brand/favicon-192.png`, `assets/brand/apple-touch-icon.png` (180×180) and `favicon.ico`.
+The logos were cropped from your original logo files (still in the first git commit). If you replace a
+PNG, replace its `.webp` too, or delete the `<source … .webp>` line next to it in the HTML.
+Icons: `assets/brand/favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` (180×180) and `favicon.ico`.
 
-Photos, each as WebP plus a PNG fallback (keep the sizes, or change `width`/`height` in the HTML):
+Photos: there are none yet (the old placeholders are gone). Look for `<!-- PHOTO:` comments in
+`index.html` and `about.html` for where a real class photo and a founder photo can go.
 
-| Files | Page | Size |
-|---|---|---|
-| `assets/img/learning.webp` + `.png` | Home, "Why parents choose us" | 800×600 |
-| `assets/img/guru.webp` + `.png` | About | 800×1000 |
-| `assets/img/og-image.png` | the preview when a link is shared | 1200×630 |
-
-After you add real photos, update their `alt` text (search for "placeholder photo").
+Parent reviews and student projects: add them to `reviews` and `projects` in `js/content.js`.
+Each section stays hidden until its list has at least one real entry.
 
 ---
 

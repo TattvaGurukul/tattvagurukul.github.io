@@ -7,8 +7,9 @@
  * Without JavaScript every link is a normal link and every page works on its own.
  */
 import { applyLinks, applyWhatsApp } from './whatsapp.js'
+import { initAccordion } from './accordion.js'
 
-const PAGE_MODULES = { fees: './pages/fees.js', book: './pages/book.js' }
+const PAGE_MODULES = { home: './pages/home.js', courses: './pages/courses.js', fees: './pages/fees.js', book: './pages/book.js' }
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const parser = new DOMParser()
@@ -255,11 +256,28 @@ function initTilt(root) {
   }
 }
 
+/* Floating WhatsApp: shown once the hero and stats (or the page heading) have scrolled away. */
+const waFloat = document.querySelector('.wa-float')
+let floatObserver = null
+function initFloat(main) {
+  if (!waFloat) return
+  floatObserver?.disconnect()
+  const target = main.querySelector('.stats') || main.querySelector('.hero') || main.querySelector('.page-head')
+  if (!target || !('IntersectionObserver' in window)) { waFloat.classList.add('is-shown'); return }
+  waFloat.classList.remove('is-shown')
+  floatObserver = new IntersectionObserver(([entry]) => {
+    waFloat.classList.toggle('is-shown', !entry.isIntersecting && entry.boundingClientRect.bottom < 0)
+  })
+  floatObserver.observe(target)
+}
+
 function initPage(main) {
   applyWhatsApp(document)
   applyLinks(document)
   initReveal(main)
   initTilt(main)
+  initAccordion(main)
+  initFloat(main)
   const name = main.dataset.page
   if (PAGE_MODULES[name]) {
     import(PAGE_MODULES[name]).then((m) => m.init?.(main)).catch(() => {})

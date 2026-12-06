@@ -18,6 +18,8 @@ export const CONFIG = {
 
   // TODO: your WhatsApp number with country code, digits only (no +, spaces or dashes), e.g. '919876543210'.
   whatsappNumber: '919891202789',
+  // How the number is written where it is shown as text (footer, book page).
+  whatsappDisplay: '+91 98912 02789',
 
   // The message a parent's WhatsApp opens with. "Subject: __" and "Format: __" are filled in when known.
   whatsappText: "Hi! I'd like to book a free demo class at Tattva Gurukul. Child's grade: __ , Subject: __ , Format: __ , Country: __",
@@ -45,6 +47,16 @@ export const CONFIG = {
   },
   defaultFormat: 'oneOnOne', // 'oneOnOne' or 'group'
   defaultCurrency: 'INR', // 'INR', 'USD' or 'CAD'
+
+  // Parent reviews on the home page. The section stays hidden while this list is empty.
+  // Only real reviews, with the parent's permission. Example:
+  //   { quote: 'My daughter now enjoys maths.', name: 'Priya S.', detail: 'Parent, Grade 4 · Bengaluru' },
+  reviews: [],
+
+  // Student projects on the courses page. The section stays hidden while this list is empty.
+  // image: a file in assets/img/projects/ (about 800×600). Example:
+  //   { title: 'Space dodge game', grade: 'Grade 6', image: 'assets/img/projects/space-dodge.jpg', line: 'A Scratch game with levels and a score.' },
+  projects: [],
 
   // TODO: your Formspree form endpoint, e.g. 'https://formspree.io/f/abcdwxyz'. Empty hides the form.
   formspreeEndpoint: '',
