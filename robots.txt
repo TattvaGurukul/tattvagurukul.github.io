@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://personalmanager-abhinav.github.io/tattva-gurukul/sitemap.xml
