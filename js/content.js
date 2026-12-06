@@ -97,4 +97,9 @@ export const CONFIG = {
 
   // TODO: your Formspree form endpoint, e.g. 'https://formspree.io/f/abcdwxyz'. Empty hides the form.
   formspreeEndpoint: '',
+
+  // Visitor counts with GoatCounter (free, no cookies, no personal data). Make an account at goatcounter.com,
+  // then put your code here: 'tattvagurukul' for tattvagurukul.goatcounter.com. Empty turns counting off.
+  // It counts page views and WhatsApp clicks (as events), and privacy.html then mentions it.
+  analyticsId: '',
 }

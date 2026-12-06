@@ -96,6 +96,16 @@ least one price is filled in.
 
 ---
 
+### Visitor counts (optional)
+
+The site can count visits with [GoatCounter](https://www.goatcounter.com): free for small sites, no cookies,
+no personal data, so no cookie banner is needed. Make an account, pick a code (e.g. `tattvagurukul` for
+tattvagurukul.goatcounter.com) and put it in `analyticsId` in `js/content.js`. It then counts every page view
+and every WhatsApp click (as an event such as `whatsapp: Maths (courses)`, visible under "Events" on your
+GoatCounter dashboard), and `privacy.html` mentions GoatCounter by itself. Run `node tools/apply-config.mjs`
+afterwards so the privacy page is right for visitors without JavaScript too. Empty `analyticsId` turns it off and
+loads no outside script. Visits from localhost are never counted.
+
 ## Replace the placeholder images
 
 Drop your files in with **exactly these names** and they are used everywhere:

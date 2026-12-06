@@ -10,6 +10,7 @@ import { applyLinks, applyWhatsApp } from './whatsapp.js'
 import { initAccordion } from './accordion.js'
 import { applyBindings } from './bind.js'
 import { CONFIG } from './content.js'
+import { countPage, initEvents } from './analytics.js'
 
 const PAGE_MODULES = { home: './pages/home.js', courses: './pages/courses.js', fees: './pages/fees.js', book: './pages/book.js' }
 
@@ -281,6 +282,7 @@ function initPage(main) {
   initTilt(main)
   initAccordion(main)
   initFloat(main)
+  countPage()
   const name = main.dataset.page
   if (PAGE_MODULES[name]) {
     import(PAGE_MODULES[name]).then((m) => m.init?.(main)).catch(() => {})
@@ -289,3 +291,4 @@ function initPage(main) {
 
 initPage(document.querySelector('main#main'))
 updateNav()
+initEvents()
