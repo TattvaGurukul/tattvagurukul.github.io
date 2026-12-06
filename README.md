@@ -41,6 +41,8 @@ and open <http://localhost:8000>. Stop it with Ctrl+C.
    - `whatsappNumber`: digits with country code, e.g. `919876543210`
    - `links`: Instagram, YouTube, email
    - `prices`: see below
+   - `platform`, `minAge`, `curriculum` (courses page), `policies` (fees FAQ), `recordingPolicy`
+     (home stats), `founderPhoto` (about and home): each line or question stays hidden until it is filled in
    - `formspreeEndpoint`: optional, see below
 2. Run once, from this folder (needs Node.js 18+; no packages):
    ```
@@ -50,14 +52,21 @@ and open <http://localhost:8000>. Stop it with Ctrl+C.
    `robots.txt`, so search engines and visitors without JavaScript see the same details. It tells you
    which settings are still empty, and it is safe to run again after every change.
    (Without it, the site still works for normal visitors: JavaScript reads `content.js` directly.)
-3. Search the folder for `TODO` to find the text still to check: the course lists on
+3. Check that no visitor can see a "TODO":
+   ```
+   node tools/check-todo.mjs
+   ```
+   It fails, with a list, if "TODO" is in any page's visible text or attributes, or in a value in `content.js`.
+4. Search the folder for `TODO` to find the text still to check: the course lists on
    `courses.html`, the FAQ answers on `fees.html` and the `privacy.html` page are drafts written
    from your brief. They are marked with HTML comments, so nothing shows on the site.
 
 ### Prices
 
 In `js/content.js`, enter plain numbers per class format, plan and currency. `oneOnOne` is
-one-on-one classes; `group` is small groups of up to 4 (the fee per child):
+one-on-one classes; `group` is small groups of up to 4 (the fee per child). While a format has no plan
+prices, the fees page shows one "Ask fees on WhatsApp" card instead of the three plans; set `from` for that
+format to show "From ₹… a month" on that card:
 
 ```js
 prices: {

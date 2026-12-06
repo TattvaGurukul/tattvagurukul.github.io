@@ -1,11 +1,16 @@
 // fees.html: class format switch (One-on-one | Small group) and INR / USD / CAD switch.
 // Prices come from content.js as prices[format][plan][currency]; a missing one reads "Ask for fees".
+// While the chosen format has no plan prices, one "Ask fees on WhatsApp" card shows instead of the plans,
+// with "From …" when prices[format].from[currency] is set.
 // Motion from transitions.dev: Tabs sliding (the switches), Number pop-in (prices). The FAQ accordion is in ../accordion.js.
 import { CONFIG } from '../content.js'
+import { waHref, hasNumber } from '../whatsapp.js'
 
 const CURRENCIES = ['INR', 'USD', 'CAD']
 const LOCALE = { INR: 'en-IN', USD: 'en-US', CAD: 'en-CA' }
 const FORMATS = ['oneOnOne', 'group']
+const PLANS = ['starter', 'regular', 'course']
+const FORMAT_NAMES = { oneOnOne: 'One-on-one', group: 'Small group' }
 const STORE = 'tg-currency'
 const STORE_FORMAT = 'tg-format'
 const CAPTIONS = {
@@ -140,9 +145,33 @@ function initSwitch(toggle, value, onChange) {
 const load = (key) => { try { return localStorage.getItem(key) } catch { return null } }
 const save = (key, v) => { try { localStorage.setItem(key, v) } catch {} }
 
+const price = (fmt, plan, cur) => CONFIG.prices?.[fmt]?.[plan]?.[cur]
+/** Plan prices set for this format, in any currency. */
+const hasPlans = (fmt) => PLANS.some((p) => CURRENCIES.some((cur) => isPrice(price(fmt, p, cur))))
+/** Any price at all (plans or "from") for this format. */
+const hasAny = (fmt) => hasPlans(fmt) || CURRENCIES.some((cur) => isPrice(price(fmt, 'from', cur)))
+
+/** Plans when the format has prices, otherwise the single "ask" card (with "From …" when set). */
+function showFormat(main, format, currency) {
+  const plans = hasPlans(format)
+  const plansBox = main.querySelector('[data-plans]')
+  const ask = main.querySelector('[data-fees-ask]')
+  if (plansBox) plansBox.hidden = !plans
+  if (ask) ask.hidden = plans
+  const from = main.querySelector('[data-fees-from]')
+  if (from) {
+    const v = price(format, 'from', currency)
+    from.hidden = !isPrice(v)
+    if (isPrice(v)) { const p = parts(v, currency); from.textContent = `From ${p.num}${p.code} a month` }
+  }
+  const wa = main.querySelector('[data-fees-wa]')
+  if (wa) {
+    wa.dataset.waFormat = FORMAT_NAMES[format]
+    if (hasNumber()) wa.href = waHref('', FORMAT_NAMES[format], 'whatsappFeesText')
+  }
+}
+
 export function init(main) {
-  const anyPrice = FORMATS.some((fmt) =>
-    Object.values(CONFIG.prices?.[fmt] || {}).some((plan) => CURRENCIES.some((c) => isPrice(plan?.[c]))))
   const savedCurrency = load(STORE)
   const savedFormat = load(STORE_FORMAT)
   let currency = CURRENCIES.includes(savedCurrency) ? savedCurrency : (CURRENCIES.includes(CONFIG.defaultCurrency) ? CONFIG.defaultCurrency : 'INR')
@@ -151,11 +180,28 @@ export function init(main) {
   const caption = main.querySelector('[data-format-caption]')
   const describe = () => { if (caption) caption.textContent = CAPTIONS[format] }
   render(main, format, currency, false)
+  showFormat(main, format, currency)
   describe()
 
-  // The format switch always shows: it also says what each format is. Currency only once a price exists.
+  // The format switch always shows: it also says what each format is.
+  // The currency switch shows only while the chosen format has a price in some currency.
   const formatToggle = main.querySelector('[data-format]')
   const currencyToggle = main.querySelector('[data-currency]')
-  if (formatToggle) initSwitch(formatToggle, format, (v) => { format = v; save(STORE_FORMAT, v); describe(); render(main, format, currency, true) })
-  if (currencyToggle && anyPrice) initSwitch(currencyToggle, currency, (v) => { currency = v; save(STORE, v); render(main, format, currency, true) })
+  let currencyReady = false
+  const syncCurrency = () => {
+    if (!currencyToggle) return
+    const show = hasAny(format)
+    if (show && !currencyReady) {
+      currencyReady = true
+      initSwitch(currencyToggle, currency, (v) => { currency = v; save(STORE, v); render(main, format, currency, true); showFormat(main, format, currency) })
+    }
+    currencyToggle.hidden = !show
+  }
+  syncCurrency()
+  if (formatToggle) {
+    initSwitch(formatToggle, format, (v) => {
+      format = v; save(STORE_FORMAT, v); describe()
+      render(main, format, currency, true); showFormat(main, format, currency); syncCurrency()
+    })
+  }
 }

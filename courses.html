@@ -89,8 +89,7 @@
           <h3>How classes run</h3>
           <p>Live video classes at a time that suits you. We start from your child's current level, follow their school topics where it helps, and practise until each idea is clear.</p>
           <p class="format-note">Available one-on-one or in small groups of up to 4.</p>
-          <!-- TODO: confirm which curricula each subject follows, then remove the TODO tag. -->
-          <p class="curriculum-note">Aligned with CBSE / ICSE / state boards, Common Core and Canadian provincial curricula. <span class="todo">TODO: confirm</span></p>
+          <p class="curriculum-note" data-cfg-needs="curriculum.maths" data-cfg="curriculum.maths" hidden></p>
         </div>
       </div>
       <div class="btn-row">
@@ -128,8 +127,7 @@
           <h3>How classes run</h3>
           <p>Kids code live, on their own screen, with their teacher alongside. Younger children start in Scratch; older ones move on to Python. Every few weeks, they finish something they built themselves.</p>
           <p class="format-note">Available one-on-one or in small groups of up to 4.</p>
-          <!-- TODO: confirm which curricula each subject follows, then remove the TODO tag. -->
-          <p class="curriculum-note">Aligned with CBSE / ICSE / state boards, Common Core and Canadian provincial curricula. <span class="todo">TODO: confirm</span></p>
+          <p class="curriculum-note" data-cfg-needs="curriculum.coding" data-cfg="curriculum.coding" hidden></p>
         </div>
       </div>
       <div class="btn-row">
@@ -167,8 +165,7 @@
           <h3>How classes run</h3>
           <p>A short explanation, then hands-on work. Kids try ideas themselves, see where AI gets things wrong, and talk about why. Some coding helps but isn't needed to start.</p>
           <p class="format-note">Available one-on-one or in small groups of up to 4.</p>
-          <!-- TODO: confirm which curricula each subject follows, then remove the TODO tag. -->
-          <p class="curriculum-note">Aligned with CBSE / ICSE / state boards, Common Core and Canadian provincial curricula. <span class="todo">TODO: confirm</span></p>
+          <p class="curriculum-note" data-cfg-needs="curriculum.ai" data-cfg="curriculum.ai" hidden></p>
         </div>
       </div>
       <div class="btn-row">
@@ -195,13 +192,13 @@
         <p class="eyebrow">Class details</p>
         <h2 id="details-title">How classes work</h2>
       </div>
-      <!-- TODO: fill in or confirm every item marked TODO, then remove the TODO tags. -->
-      <dl class="details-grid">
+      <!-- Platform and minimum age come from js/content.js (platform, minAge) and stay hidden until set. -->
+      <dl class="details-grid" data-count-visible>
         <div><dt>Class length</dt><dd>45 minutes on the Starter plan, 60 minutes on the Regular plan.</dd></div>
-        <div><dt>Platform</dt><dd>Zoom or Google Meet. <span class="todo">TODO: say which one you use</span></dd></div>
+        <div data-cfg-needs="platform" hidden><dt>Platform</dt><dd data-cfg="platform"></dd></div>
         <div><dt>Scheduling</dt><dd>Class times are fixed in your own time zone, for families in India, the US and Canada.</dd></div>
         <div><dt>Devices needed</dt><dd>A laptop or desktop with a webcam, a steady internet connection and headphones. Coding and AI need a computer rather than a phone.</dd></div>
-        <div><dt>Minimum age</dt><dd><span class="todo">TODO: add the youngest age you teach</span></dd></div>
+        <div data-cfg-needs="minAge" hidden><dt>Minimum age</dt><dd data-cfg="minAge"></dd></div>
         <div><dt>Class format</dt><dd>One-on-one, or a small group of up to 4 children of a similar grade and level.</dd></div>
       </dl>
     </div>
@@ -229,7 +226,7 @@
       <p class="footer-blurb">Live online classes for Grades (Class) 1–10, one-on-one or in small groups of up to 4.</p>
     </div>
     <nav class="footer-col" aria-labelledby="footer-pages">
-      <h2 id="footer-pages">Pages</h2>
+      <p class="footer-title" id="footer-pages">Pages</p>
       <ul>
         <li><a href="courses.html">Courses</a></li>
         <li><a href="fees.html">Fees</a></li>
@@ -238,7 +235,7 @@
       </ul>
     </nav>
     <div class="footer-col">
-      <h2>Contact</h2>
+      <p class="footer-title">Contact</p>
       <ul>
         <li><span class="footer-label">WhatsApp</span><a href="https://wa.me/919891202789?text=Hi!%20I'd%20like%20to%20book%20a%20free%20demo%20class%20at%20Tattva%20Gurukul.%20Child's%20grade%3A%20__%20%2C%20Subject%3A%20__%20%2C%20Format%3A%20__%20%2C%20Country%3A%20__" data-wa="" rel="noopener"><span data-wa-text>+91 98912 02789</span></a></li>
         <li data-needs="email" hidden><span class="footer-label">Email</span><a href="#" data-link="email" data-link-text>Email</a></li>
@@ -246,7 +243,7 @@
       </ul>
     </div>
     <div class="footer-col footer-social">
-      <h2>Follow</h2>
+      <p class="footer-title">Follow</p>
       <ul>
         <li data-needs="instagram" hidden><a href="#" data-link="instagram" rel="noopener">Instagram</a></li>
         <li data-needs="youtube" hidden><a href="#" data-link="youtube" rel="noopener">YouTube</a></li>

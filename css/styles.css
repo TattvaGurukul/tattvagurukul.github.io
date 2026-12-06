@@ -99,7 +99,6 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .lead { font-size: clamp(1.125rem, 2.2vw, 1.3rem); color: var(--forest); max-width: 38rem; }
 .muted { color: #4a5a45; }
 .accent { color: var(--sage-600); } /* large text only */
-.todo { background: var(--sun); color: var(--forest); border-radius: 6px; padding: 0 .3em; font-size: .85em; font-weight: 500; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -316,17 +315,18 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .format-note { margin: .75rem 0 0; font-size: .95rem; font-weight: 500; color: var(--sage-700); }
 
 /* ---------- Founder note (about.html) ---------- */
-.founder-wrap { max-width: 46rem; }
+.founder-wrap { display: grid; gap: 1.5rem; }
+.founder-note { max-width: 46rem; }
 .founder-note blockquote { margin: .5rem 0 1.25rem; padding: 0 0 0 1.25rem; border-left: 3px solid var(--sun); }
 .founder-note blockquote p { font-family: var(--font-head); font-variation-settings: var(--head-soft); font-size: clamp(1.2rem, 2.4vw, 1.45rem); line-height: 1.6; color: var(--forest); margin: 0; }
 .signature { font-family: var(--font-brand); font-weight: 700; font-size: 2.2rem; line-height: 1.2; color: var(--sage-800); margin: 0; }
 .signature-caption { color: var(--sage-700); font-size: .95rem; margin: .15rem 0 1.5rem; }
 
 /* ---------- Quote band ---------- */
-.quote-band { text-align: center; }
+.quote-band { text-align: left; }
 .quote {
   font-family: var(--font-head); font-variation-settings: var(--head-soft); font-weight: 400; color: var(--sage-800);
-  font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.45; max-width: 46rem; margin: 0 auto 1.75rem;
+  font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.45; max-width: 46rem; margin: 0 0 1.75rem;
 }
 .quote::before { /* a decorative sage mark above the quote */
   content: "“"; display: block; color: var(--sage-500); font-size: 2.2em; line-height: .5; margin-bottom: .1em;
@@ -493,7 +493,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .footer-brand img { width: 220px; height: auto; border-radius: 20px; }
 .footer-tagline { margin: 1rem 0 .35rem; color: var(--sun); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
 .footer-blurb { margin: 0; max-width: 22rem; font-size: .95rem; color: var(--sage-300); }
-.footer-col h2 { font-family: var(--font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sun); margin: 0 0 1rem; }
+.footer-title { font-family: var(--font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sun); margin: 0 0 1rem; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
 .footer-col li { font-size: .975rem; }
 .footer-label { display: block; font-size: .8rem; color: var(--sage-500); }
@@ -819,6 +819,51 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .stat-num { color: var(--sun); }
 .nowrap { white-space: nowrap; }
 /* Stats stay inside the content width (the list's own padding would cancel .container's). */
-.stats-grid.container { padding-left: var(--gutter); padding-right: var(--gutter); }
+.stats-grid.container { margin-left: auto; margin-right: auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 /* Small phones: the two hero chips stack, full width, so their text doesn't wrap word by word. */
 @media (max-width: 479px) { .hero-art { grid-template-columns: 1fr; } }
+
+/* ---------- Second audit ---------- */
+/* Hero pill: one line on desktop; on phones it breaks only between its three parts. */
+.hero-pill { border-radius: 1.25rem; line-height: 1.5; max-width: 100%; }
+@media (min-width: 900px) { .hero-pill { white-space: nowrap; border-radius: 999px; } }
+
+/* Stats: the first and last items line up with the content edges; the four spread evenly. */
+@media (min-width: 900px) {
+  .stats-grid { display: flex; justify-content: space-between; }
+  .stats-grid li { flex: none; }
+}
+
+/* Footer: three columns while there are no social links. */
+@media (min-width: 900px) {
+  .footer-grid:not(:has(.footer-social li:not([hidden]))) { grid-template-columns: 1.4fr 1fr 1.2fr; }
+}
+
+/* About: everything starts at the left edge of the container; long text keeps a readable width. */
+.measure { max-width: 48rem; }
+
+/* Founder photo (about) and avatar (home): only when content.js has founderPhoto. */
+.founder-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--white); box-shadow: var(--shadow); }
+@media (min-width: 700px) {
+  .founder-wrap:has(.founder-photo:not([hidden])) { grid-template-columns: 120px minmax(0, 46rem); gap: 2.5rem; align-items: start; }
+}
+.founder-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; margin-bottom: .4rem; border: 2px solid var(--white); box-shadow: 0 4px 12px -4px rgba(36, 51, 31, .35); }
+
+/* Fees: one card while the chosen format has no prices. */
+.fees-ask-card {
+  display: grid; gap: 2rem; padding: clamp(1.75rem, 4vw, 2.75rem); border-radius: var(--radius);
+  background: var(--white); border: 1px solid var(--sage-200); box-shadow: var(--shadow);
+}
+@media (min-width: 900px) { .fees-ask-card { grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; } }
+.fees-ask-card h2 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+.fees-from { margin: 0 0 .5rem; font-family: var(--font-num); font-variation-settings: var(--head-soft); font-weight: 600; font-size: 1.5rem; color: var(--sage-800); }
+.fees-ask-text { margin: 0 0 1.5rem; color: var(--sage-700); font-size: 1.0625rem; max-width: 32rem; }
+.fees-ask-card .btn svg { width: 20px; height: 20px; margin-right: .5rem; flex: none; }
+.fees-included { background: var(--sage-50); border-radius: var(--radius-sm); padding: 1.5rem 1.6rem; }
+.fees-included h3 { font-family: var(--font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sage-700); margin: 0 0 .9rem; }
+.fees-included ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.fees-included li { position: relative; padding-left: 1.6rem; color: var(--forest); }
+.fees-included li::before { content: "✓"; position: absolute; left: 0; color: var(--sage-600); font-weight: 600; }
+
+/* Class details: four cards in one row once two are hidden. */
+@media (min-width: 1024px) { .details-grid[data-count-visible="4"] { grid-template-columns: repeat(4, 1fr); } }

@@ -11,12 +11,14 @@
  *   · every <a data-link="instagram|youtube|email"> → CONFIG.links ("#" while a link is empty)
  *   · every element with data-needs="instagram|youtube|email" → hidden while that link is empty
  *   · <a data-link-text> → the email address as its text; <… data-wa-text> → CONFIG.whatsappDisplay
+ *   · data-cfg-needs / data-cfg-not → hidden or shown; data-cfg → text; data-cfg-src → src (see js/bind.js)
  *   · 404.html: its root paths ("/" on a domain, "/repo/" on GitHub Pages) follow the path of siteUrl
  * Safe to run again at any time. This is an editing helper, not a build step: the site never needs it.
  */
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { cfgTest, cfgText } from '../js/bind.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const source = readFileSync(join(root, 'js/content.js'), 'utf8')
@@ -28,8 +30,9 @@ const escapeAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
 const escapeText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const linkValue = (kind) => String(CONFIG.links?.[kind] || '').trim()
 
-function waHref(subject) {
-  const text = subject ? CONFIG.whatsappText.replace('Subject: __', `Subject: ${subject}`) : CONFIG.whatsappText
+function waHref(subject, key) {
+  let text = CONFIG[key] || CONFIG.whatsappText
+  if (subject) text = text.replace(/(Subject:?) __/, (m, label) => `${label} ${subject}`)
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`
 }
 function linkHref(kind) {
@@ -67,13 +70,23 @@ for (const file of files) {
   if (file.endsWith('.html')) {
     text = text.replace(/<a\b[^>]*>/g, (tag) => {
       const wa = tag.match(/\sdata-wa="([^"]*)"/)
-      if (wa && digits.length >= 8) return setHref(tag, waHref(wa[1]))
+      if (wa && digits.length >= 8) return setHref(tag, waHref(wa[1], (tag.match(/\sdata-wa-msg="([^"]*)"/) || [])[1]))
       const link = tag.match(/\sdata-link="([a-z]+)"/)
       if (link) return setHref(tag, linkHref(link[1]))
       return tag
     })
     // Whatever needs a link that is still empty stays hidden; it shows once the link is set.
     text = text.replace(/<[a-z]+\b[^>]*\sdata-needs="([a-z]+)"[^>]*>/g, (tag, kind) => setHidden(tag, !linkValue(kind)))
+    // Settings shown on the page (js/bind.js does the same in the browser).
+    text = text.replace(/<[a-z]+\b[^>]*\sdata-cfg-needs="([^"]+)"[^>]*>/g, (tag, expr) => setHidden(tag, !cfgTest(CONFIG, expr)))
+    text = text.replace(/<[a-z]+\b[^>]*\sdata-cfg-not="([^"]+)"[^>]*>/g, (tag, expr) => setHidden(tag, cfgTest(CONFIG, expr)))
+    text = text.replace(/(<([a-z]+)\b[^>]*\sdata-cfg="([^"]+)"[^>]*>)[^<]*(<\/\2>)/g,
+      (m, open, tagName, path, close) => open + escapeText(cfgText(CONFIG, path)) + close)
+    text = text.replace(/<img\b[^>]*\sdata-cfg-src="([^"]+)"[^>]*>/g, (tag, path) => {
+      const src = cfgText(CONFIG, path)
+      const clean = tag.replace(/\ssrc="[^"]*"/, '')
+      return src ? clean.replace(/^<img/, `<img src="${escapeAttr(src)}"`) : clean
+    })
     // Contact details shown as text.
     const email = linkValue('email')
     if (email) text = text.replace(/(<a\b[^>]*\sdata-link-text[^>]*>)[^<]*(<\/a>)/g, (m, open, close) => open + escapeText(email) + close)

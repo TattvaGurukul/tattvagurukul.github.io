@@ -7,30 +7,30 @@ const digits = (value) => String(value || '').replace(/\D/g, '')
 export const hasNumber = () => digits(CONFIG.whatsappNumber).length >= 8
 
 /**
- * The default message, with the subject ('Maths', 'Coding', 'AI') and the class format
- * ('One-on-one', 'Small group') filled in when given.
+ * A message from content.js (whatsappText unless another key is given, e.g. 'whatsappFeesText'), with the
+ * subject ('Maths', 'Coding', 'AI') and the class format ('One-on-one', 'Small group') filled in when given.
  */
-export function waMessage(subject = '', format = '') {
-  let text = CONFIG.whatsappText
-  if (subject) text = text.replace('Subject: __', `Subject: ${subject}`)
-  if (format) text = text.replace('Format: __', `Format: ${format}`)
+export function waMessage(subject = '', format = '', key = 'whatsappText') {
+  let text = CONFIG[key] || CONFIG.whatsappText
+  if (subject) text = text.replace(/(Subject:?) __/, (m, label) => `${label} ${subject}`)
+  if (format) text = text.replace(/(Format:?) __/, (m, label) => `${label} ${format}`)
   return text
 }
 
 /** https://wa.me/<number>?text=<message> */
-export function waHref(subject = '', format = '') {
-  return `https://wa.me/${digits(CONFIG.whatsappNumber)}?text=${encodeURIComponent(waMessage(subject, format))}`
+export function waHref(subject = '', format = '', key) {
+  return `https://wa.me/${digits(CONFIG.whatsappNumber)}?text=${encodeURIComponent(waMessage(subject, format, key))}`
 }
 
 /**
  * Rewrites every <a data-wa="…"> under root from the config. The value of data-wa is the subject
- * ('' for none). Until a number is set, the plain href written in the HTML is left as it is.
+ * ('' for none), data-wa-format the class format and data-wa-msg the message key. Until a number is set, the plain href written in the HTML is left as it is.
  */
 export function applyWhatsApp(root = document) {
   const shown = String(CONFIG.whatsappDisplay || '').trim()
   if (shown) root.querySelectorAll('[data-wa-text]').forEach((el) => { el.textContent = shown })
   if (!hasNumber()) return
-  root.querySelectorAll('a[data-wa]').forEach((a) => { a.href = waHref(a.dataset.wa) })
+  root.querySelectorAll('a[data-wa]').forEach((a) => { a.href = waHref(a.dataset.wa, a.dataset.waFormat, a.dataset.waMsg) })
 }
 
 /**

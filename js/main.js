@@ -8,6 +8,8 @@
  */
 import { applyLinks, applyWhatsApp } from './whatsapp.js'
 import { initAccordion } from './accordion.js'
+import { applyBindings } from './bind.js'
+import { CONFIG } from './content.js'
 
 const PAGE_MODULES = { home: './pages/home.js', courses: './pages/courses.js', fees: './pages/fees.js', book: './pages/book.js' }
 
@@ -272,6 +274,7 @@ function initFloat(main) {
 }
 
 function initPage(main) {
+  applyBindings(document, CONFIG)
   applyWhatsApp(document)
   applyLinks(document)
   initReveal(main)
