@@ -2,7 +2,7 @@
  * Tattva Gurukul: site settings. Edit the values marked TODO.
  *
  * Every page reads this file. Anything left empty ('' or null) is simply not used:
- *   · if a class format has no prices, fees.html shows one "Ask fees on WhatsApp" card (prices are never made up);
+ *   · fees.html asks for fees on WhatsApp, with "From …" only where a starting fee is set (prices are never made up);
  *   · an empty text below (platform, minimum age, curriculum, policies, founder photo) hides that line
  *     or question entirely: visitors never see a blank or a "TODO".
  *   · an empty Formspree endpoint hides the form on book.html (WhatsApp stays);
@@ -34,24 +34,12 @@ export const CONFIG = {
     email: '',     // TODO: e.g. 'hello@your-domain.com'
   },
 
-  // TODO: fees as plain numbers, per class format, plan and currency. Leave null to show "Ask for fees".
-  // oneOnOne: one-on-one classes. group: small groups of up to 4 kids (the fee per child).
-  // starter and regular are per month; course is for the whole 8-week course.
-  // from: an optional starting fee per month, shown as "From ₹…" while the plan prices are empty.
-  // While a format has no plan prices, fees.html shows one card that asks for fees on WhatsApp.
+  // Optional starting fee per class, per class format and currency, as plain numbers: shown on fees.html as
+  // "From ₹… / class". oneOnOne: one-on-one classes. group: small groups of up to 4 (the fee per child).
+  // Leave null and the fees card simply asks parents to get their fees on WhatsApp (prices are never made up).
   prices: {
-    oneOnOne: {
-      from:    { INR: null, USD: null, CAD: null },
-      starter: { INR: null, USD: null, CAD: null },
-      regular: { INR: null, USD: null, CAD: null },
-      course:  { INR: null, USD: null, CAD: null },
-    },
-    group: {
-      from:    { INR: null, USD: null, CAD: null },
-      starter: { INR: null, USD: null, CAD: null },
-      regular: { INR: null, USD: null, CAD: null },
-      course:  { INR: null, USD: null, CAD: null },
-    },
+    oneOnOne: { from: { INR: null, USD: null, CAD: null } },
+    group:    { from: { INR: null, USD: null, CAD: null } },
   },
   defaultFormat: 'oneOnOne', // 'oneOnOne' or 'group'
   defaultCurrency: 'INR', // 'INR', 'USD' or 'CAD'

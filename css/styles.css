@@ -4,6 +4,8 @@
 /* ---------- Fonts (self-hosted .woff2, SIL Open Font License: see assets/fonts/OFL-*.txt) ---------- */
 @font-face { font-family: 'Amita'; font-style: normal; font-weight: 700; font-display: swap;
   src: url('../assets/fonts/amita-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Dancing Script'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('../assets/fonts/dancing-script-600-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url('../assets/fonts/fraunces-var-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap;
@@ -31,7 +33,8 @@
   --sun: #E8DDB5;
   --white: #fff;
 
-  --font-brand: 'Amita', 'Fraunces', serif; /* the wordmark and the founder signature only */
+  --font-brand: 'Amita', 'Fraunces', serif; /* the logo wordmark only */
+  --font-sign: 'Dancing Script', 'Fraunces', cursive; /* the founder signature */
   --font-num: 'Fraunces', Georgia, serif;
   --font-head: 'Fraunces', Georgia, serif;
   --head-soft: 'SOFT' 50, 'WONK' 0; /* Fraunces: soft, friendly, no wonky letters */
@@ -145,7 +148,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .btn-accent:hover, .btn-accent:focus-visible { background: var(--accent-hover); color: var(--white); }
 .btn-accent:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 8px 20px -12px rgba(110, 45, 20, .7); }
 /* On dark sage, a terracotta ring would barely show: use the pale sun colour there. */
-.plan.featured .btn-accent:focus-visible, .cta-box .btn-accent:focus-visible, .book-card.wa .btn-accent:focus-visible { outline-color: var(--sun); }
+.cta-box .btn-accent:focus-visible, .book-card.wa .btn-accent:focus-visible { outline-color: var(--sun); }
 .btn-outline { background: transparent; color: var(--sage-800); border-color: var(--sage-800); }
 .btn-outline:hover { background: var(--sage-800); color: var(--white); }
 
@@ -319,7 +322,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .founder-note { max-width: 46rem; }
 .founder-note blockquote { margin: .5rem 0 1.25rem; padding: 0 0 0 1.25rem; border-left: 3px solid var(--sun); }
 .founder-note blockquote p { font-family: var(--font-head); font-variation-settings: var(--head-soft); font-size: clamp(1.2rem, 2.4vw, 1.45rem); line-height: 1.6; color: var(--forest); margin: 0; }
-.signature { font-family: var(--font-brand); font-weight: 700; font-size: 2.2rem; line-height: 1.2; color: var(--sage-800); margin: 0; }
+.signature { font-family: var(--font-sign); font-weight: 600; font-size: 2.2rem; line-height: 1.2; color: var(--sage-800); margin: 0; }
 .signature-caption { color: var(--sage-700); font-size: .95rem; margin: .15rem 0 1.5rem; }
 
 /* ---------- Quote band ---------- */
@@ -405,22 +408,6 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .switches { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; margin: 0 0 2rem; }
 .switches .currency { margin: 0; }
 .switches:not(:has(fieldset:not([hidden]))) { display: none; }
-.plans { display: grid; gap: 1.25rem; align-items: stretch; }
-@media (min-width: 900px) { .plans { grid-template-columns: repeat(3, 1fr); } }
-.plan { position: relative; display: flex; flex-direction: column; gap: 1rem; border-radius: var(--radius); background: var(--white); padding: 2rem; border: 1px solid var(--sage-200); }
-.plan.featured { background: var(--sage-800); color: var(--cream); border-color: var(--sage-800); box-shadow: var(--shadow); }
-.plan.featured h2, .plan.featured .price { color: var(--white); }
-.plan h2 { font-size: 1.5rem; margin: 0; }
-.plan .badge { position: absolute; top: -14px; left: 2rem; background: var(--sun); color: var(--forest); font-weight: 600; font-size: .8125rem; padding: .25rem .85rem; border-radius: 999px; letter-spacing: .04em; }
-.price { font-family: var(--font-num); font-variation-settings: var(--head-soft); font-weight: 600; font-size: 2.25rem; line-height: 1.1; color: var(--sage-800); margin: 0; }
-.price small { font-family: var(--font-body); font-weight: 500; font-size: 1rem; opacity: .85; }
-.price.ask { font-size: 1.6rem; }
-.plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; flex: 1; align-content: start; }
-.plan li { padding-left: 1.6rem; position: relative; }
-.plan li::before { content: "✓"; position: absolute; left: 0; color: var(--sage-600); font-weight: 600; }
-.plan.featured li::before { color: var(--sun); }
-.plan .btn { align-self: stretch; }
-.note { font-size: .95rem; color: #4a5a45; margin-top: 1.25rem; }
 
 .faq { display: grid; gap: .75rem; max-width: 50rem; }
 .faq details { border-radius: var(--radius-sm); background: var(--white); border: 1px solid var(--sage-200); }
@@ -825,8 +812,11 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 
 /* ---------- Second audit ---------- */
 /* Hero pill: one line on desktop; on phones it breaks only between its three parts. */
-.hero-pill { border-radius: 1.25rem; line-height: 1.5; max-width: 100%; }
-@media (min-width: 900px) { .hero-pill { white-space: nowrap; border-radius: 999px; } }
+/* Three items, each with its own dot. An item never breaks, so a dot always stays with its words. */
+.hero-pill { flex-wrap: wrap; column-gap: 1.1rem; row-gap: .15rem; border-radius: 1.25rem; line-height: 1.5; max-width: 100%; }
+.hero-pill > span { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
+.hero-pill > span::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--sage-600); }
+@media (min-width: 900px) { .hero-pill { flex-wrap: nowrap; border-radius: 999px; } }
 
 /* Stats: the first and last items line up with the content edges; the four spread evenly. */
 @media (min-width: 900px) {
@@ -849,7 +839,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 }
 .founder-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; margin-bottom: .4rem; border: 2px solid var(--white); box-shadow: 0 4px 12px -4px rgba(36, 51, 31, .35); }
 
-/* Fees: one card while the chosen format has no prices. */
+/* Fees: one card that asks for fees on WhatsApp ("From …" once a starting fee is set). */
 .fees-ask-card {
   display: grid; gap: 2rem; padding: clamp(1.75rem, 4vw, 2.75rem); border-radius: var(--radius);
   background: var(--white); border: 1px solid var(--sage-200); box-shadow: var(--shadow);
@@ -867,3 +857,6 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 
 /* Class details: four cards in one row once two are hidden. */
 @media (min-width: 1024px) { .details-grid[data-count-visible="4"] { grid-template-columns: repeat(4, 1fr); } }
+
+/* Founder note (about): several paragraphs. */
+.founder-note blockquote p + p { margin-top: 1rem; }

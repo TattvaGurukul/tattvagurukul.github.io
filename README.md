@@ -13,7 +13,7 @@ js/whatsapp.js              builds the WhatsApp links
 js/pages/fees.js, book.js   the format and currency switches; the booking page
 assets/brand/               logos and icons
 assets/img/                 photos and the social-sharing image
-assets/fonts/               Amita, Fraunces, Plus Jakarta Sans as .woff2 (self-hosted) + their licences
+assets/fonts/               Amita (wordmark), Dancing Script (signature), Fraunces, Plus Jakarta Sans as .woff2 (self-hosted) + their licences
 tools/apply-config.mjs      optional helper (see "Fill in your details")
 sitemap.xml  robots.txt  favicon.ico
 ```
@@ -63,30 +63,23 @@ and open <http://localhost:8000>. Stop it with Ctrl+C.
 
 ### Prices
 
-In `js/content.js`, enter plain numbers per class format, plan and currency. `oneOnOne` is
-one-on-one classes; `group` is small groups of up to 4 (the fee per child). While a format has no plan
-prices, the fees page shows one "Ask fees on WhatsApp" card instead of the three plans; set `from` for that
-format to show "From ₹… a month" on that card:
+There are no named plans. The fees page shows one card: "Fees depend on your child's grade and the class
+format", with an "Ask fees on WhatsApp" button that fills in the chosen format. Classes are 45–60 minutes.
+
+To show a starting fee on that card, enter plain numbers per class format and currency in `js/content.js`.
+`oneOnOne` is one-on-one classes; `group` is small groups of up to 4 (the fee per child):
 
 ```js
 prices: {
-  oneOnOne: {
-    starter: { INR: 2000, USD: 30, CAD: 40 },   // per month
-    regular: { INR: 3500, USD: 55, CAD: 70 },   // per month
-    course:  { INR: 6000, USD: 90, CAD: 120 },  // for the whole 8-week course
-  },
-  group: {
-    starter: { INR: 1200, USD: 18, CAD: 24 },
-    regular: { INR: 2000, USD: 32, CAD: 42 },
-    course:  { INR: 3600, USD: 55, CAD: 72 },
-  },
+  oneOnOne: { from: { INR: 800, USD: 15, CAD: 20 } },   // shown as "From ₹800 / class"
+  group:    { from: { INR: 500, USD: 10, CAD: 13 } },
 },
 defaultFormat: 'oneOnOne',
 ```
 
-(Those numbers are only an example of the format.) Anything left `null` shows **"Ask for fees"**.
-The format switch (One-on-one | Small group) and the INR / USD / CAD switch appear only once at
-least one price is filled in.
+(Those numbers are only an example of the format.) Anything left `null` shows no "From" line. The
+format switch (One-on-one | Small group) always shows; the INR / USD / CAD switch appears once the chosen
+format has a fee in some currency.
 
 ### Booking form (optional)
 
@@ -209,6 +202,6 @@ Only `README.md` and `tools/` are not needed online; uploading them does no harm
   adapted to this site's markup and colours. Free transitions, licensed for personal and commercial
   use; the licence does not allow redistributing the library itself
   (<https://transitions.dev/terms.html>).
-- Fonts **Amita**, **Fraunces** and **Plus Jakarta Sans** (from Google Fonts), self-hosted under the SIL Open Font
+- Fonts **Amita**, **Dancing Script**, **Fraunces** and **Plus Jakarta Sans** (from Google Fonts), self-hosted under the SIL Open Font
   License; the licences are in `assets/fonts/`.
 

@@ -1,15 +1,13 @@
 // fees.html: class format switch (One-on-one | Small group) and INR / USD / CAD switch.
-// Prices come from content.js as prices[format][plan][currency]; a missing one reads "Ask for fees".
-// While the chosen format has no plan prices, one "Ask fees on WhatsApp" card shows instead of the plans,
-// with "From …" when prices[format].from[currency] is set.
-// Motion from transitions.dev: Tabs sliding (the switches), Number pop-in (prices). The FAQ accordion is in ../accordion.js.
+// One card asks for fees on WhatsApp; it shows "From ₹… / class" when content.js has prices[format].from[currency].
+// The currency switch shows only while the chosen format has such a fee.
+// Motion from transitions.dev: Tabs sliding (the switches), Number pop-in (the "From" fee). The FAQ accordion is in ../accordion.js.
 import { CONFIG } from '../content.js'
 import { waHref, hasNumber } from '../whatsapp.js'
 
 const CURRENCIES = ['INR', 'USD', 'CAD']
 const LOCALE = { INR: 'en-IN', USD: 'en-US', CAD: 'en-CA' }
 const FORMATS = ['oneOnOne', 'group']
-const PLANS = ['starter', 'regular', 'course']
 const FORMAT_NAMES = { oneOnOne: 'One-on-one', group: 'Small group' }
 const STORE = 'tg-currency'
 const STORE_FORMAT = 'tg-format'
@@ -69,41 +67,34 @@ function setDigits(group, from, to) {
 // Once an old digit has left, drop it, so a copied price reads right.
 const dropOld = (e) => { if (e.target.classList?.contains('t-digit-old')) e.target.remove() }
 
+/** The "From … / class" line: hidden without a fee; the number pops in when it changes. */
 function render(main, format, currency, animate) {
-  main.querySelectorAll('[data-price]').forEach((p) => {
-    const amount = CONFIG.prices?.[format]?.[p.dataset.price]?.[currency]
-    const next = isPrice(amount) ? parts(amount, currency) : null
-    const prev = p._price
-    p._price = next
-    const unit = p.dataset.unit || ''
-    const spoken = next ? `${next.num}${next.code} ${unit}` : ''
-
-    if (animate && prev && next) {
-      p.querySelector('.visually-hidden').textContent = spoken
-      p.querySelector('.price-code').textContent = next.code
-      setDigits(p.querySelector('.t-digit-group'), prev.num, next.num)
-      return
-    }
-    p.textContent = ''
-    if (next) {
-      // Screen readers get the price as one piece of text; the split-up digits are for the eye only.
-      p.classList.remove('ask')
-      const shown = el('span')
-      shown.setAttribute('aria-hidden', 'true')
-      const group = el('span', 't-digit-group')
-      group.addEventListener('animationend', dropOld)
-      setDigits(group, next.num, next.num)
-      shown.append(group, el('span', 'price-code', next.code), ' ', el('small', '', unit))
-      p.append(el('span', 'visually-hidden', spoken), shown)
-    } else {
-      p.classList.add('ask')
-      p.textContent = 'Ask for fees'
-    }
-    // Price ↔ "Ask for fees": a plain cross-fade.
-    if (animate && !prev !== !next && !reduced()) {
-      p.animate?.([{ opacity: 0, filter: 'blur(2px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 250, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
-    }
-  })
+  const line = main.querySelector('[data-fees-from]')
+  const p = line?.querySelector('[data-price-from]')
+  if (!p) return
+  const amount = price(format, currency)
+  const next = isPrice(amount) ? parts(amount, currency) : null
+  const prev = p._price
+  p._price = next
+  line.hidden = !next
+  if (!next) return
+  if (animate && prev) {
+    p.querySelector('.visually-hidden').textContent = next.num + next.code
+    p.querySelector('.price-code').textContent = next.code
+    setDigits(p.querySelector('.t-digit-group'), prev.num, next.num)
+    return
+  }
+  // Screen readers get the fee as one piece of text; the split-up digits are for the eye only.
+  const shown = el('span')
+  shown.setAttribute('aria-hidden', 'true')
+  const group = el('span', 't-digit-group')
+  group.addEventListener('animationend', dropOld)
+  setDigits(group, next.num, next.num)
+  shown.append(group, el('span', 'price-code', next.code))
+  p.replaceChildren(el('span', 'visually-hidden', next.num + next.code), shown)
+  if (animate && !reduced()) {
+    line.animate?.([{ opacity: 0, filter: 'blur(2px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 250, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
+  }
 }
 
 /** Tabs sliding: the pill moves to the checked option. Placed without animation on first paint and resize. */
@@ -145,25 +136,12 @@ function initSwitch(toggle, value, onChange) {
 const load = (key) => { try { return localStorage.getItem(key) } catch { return null } }
 const save = (key, v) => { try { localStorage.setItem(key, v) } catch {} }
 
-const price = (fmt, plan, cur) => CONFIG.prices?.[fmt]?.[plan]?.[cur]
-/** Plan prices set for this format, in any currency. */
-const hasPlans = (fmt) => PLANS.some((p) => CURRENCIES.some((cur) => isPrice(price(fmt, p, cur))))
-/** Any price at all (plans or "from") for this format. */
-const hasAny = (fmt) => hasPlans(fmt) || CURRENCIES.some((cur) => isPrice(price(fmt, 'from', cur)))
+const price = (fmt, cur) => CONFIG.prices?.[fmt]?.from?.[cur]
+/** A "From" fee set for this format, in any currency. */
+const hasAny = (fmt) => CURRENCIES.some((cur) => isPrice(price(fmt, cur)))
 
-/** Plans when the format has prices, otherwise the single "ask" card (with "From …" when set). */
-function showFormat(main, format, currency) {
-  const plans = hasPlans(format)
-  const plansBox = main.querySelector('[data-plans]')
-  const ask = main.querySelector('[data-fees-ask]')
-  if (plansBox) plansBox.hidden = !plans
-  if (ask) ask.hidden = plans
-  const from = main.querySelector('[data-fees-from]')
-  if (from) {
-    const v = price(format, 'from', currency)
-    from.hidden = !isPrice(v)
-    if (isPrice(v)) { const p = parts(v, currency); from.textContent = `From ${p.num}${p.code} a month` }
-  }
+/** The WhatsApp button asks for the fees of the chosen format. */
+function showFormat(main, format) {
   const wa = main.querySelector('[data-fees-wa]')
   if (wa) {
     wa.dataset.waFormat = FORMAT_NAMES[format]
@@ -180,7 +158,7 @@ export function init(main) {
   const caption = main.querySelector('[data-format-caption]')
   const describe = () => { if (caption) caption.textContent = CAPTIONS[format] }
   render(main, format, currency, false)
-  showFormat(main, format, currency)
+  showFormat(main, format)
   describe()
 
   // The format switch always shows: it also says what each format is.
@@ -193,7 +171,7 @@ export function init(main) {
     const show = hasAny(format)
     if (show && !currencyReady) {
       currencyReady = true
-      initSwitch(currencyToggle, currency, (v) => { currency = v; save(STORE, v); render(main, format, currency, true); showFormat(main, format, currency) })
+      initSwitch(currencyToggle, currency, (v) => { currency = v; save(STORE, v); render(main, format, currency, true); showFormat(main, format) })
     }
     currencyToggle.hidden = !show
   }
@@ -201,7 +179,7 @@ export function init(main) {
   if (formatToggle) {
     initSwitch(formatToggle, format, (v) => {
       format = v; save(STORE_FORMAT, v); describe()
-      render(main, format, currency, true); showFormat(main, format, currency); syncCurrency()
+      render(main, format, currency, true); showFormat(main, format); syncCurrency()
     })
   }
 }
