@@ -119,9 +119,10 @@ function fenceBlock({ name, body }, prefix) {
 
 /**
  * Renders a page body. Returns { html, toc, faqs } where toc lists the H2s ({ id, text }) and faqs the
- * questions and plain-text answers of every :::faq block.
+ * questions and plain-text answers of every :::faq block. With { flat: true } (articles), H2s stay in
+ * one column instead of each starting a page section.
  */
-export function render(md, { prefix = '' } = {}) {
+export function render(md, { prefix = '', flat = false } = {}) {
   const lines = md.replace(/\r\n/g, '\n').split('\n')
   const toc = [], faqs = []
   const html = []
@@ -132,6 +133,7 @@ export function render(md, { prefix = '' } = {}) {
       const m = b.line.match(/^## (.+?)(?:\s*\{#([\w-]+)\})?\s*$/)
       const text = m[1], id = m[2] || slugify(text)
       toc.push({ id, text: inline(text, prefix) })
+      if (flat) { html.push(`<h2 id="${id}">${inline(text, prefix)}</h2>`); continue }
       html.push(`<section class="section${n++ % 2 ? ' section-alt' : ''}" aria-labelledby="${id}">\n<div class="container"><div class="longform">\n<h2 id="${id}">${inline(text, prefix)}</h2>`)
       open = true
       continue
@@ -146,6 +148,9 @@ export function render(md, { prefix = '' } = {}) {
   return { html: html.join('\n'), toc, faqs }
 }
 
+// Values may be wrapped in quotes (needed when they contain ": "), which are removed.
+const unquote = (v) => v.trim().replace(/^"(.*)"$/, "$1")
+
 /** Reads "--- key: value / key: [- items] ---" front matter. */
 export function frontMatter(src) {
   const m = src.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n?/)
@@ -154,9 +159,9 @@ export function frontMatter(src) {
   let key = null
   for (const line of m[1].split('\n')) {
     const item = line.match(/^\s+- (.*)$/)
-    if (item && key) { (data[key] = Array.isArray(data[key]) ? data[key] : []).push(item[1].trim()); continue }
+    if (item && key) { (data[key] = Array.isArray(data[key]) ? data[key] : []).push(unquote(item[1])); continue }
     const kv = line.match(/^([\w-]+):\s*(.*)$/)
-    if (kv) { key = kv[1]; data[key] = kv[2].trim() }
+    if (kv) { key = kv[1]; data[key] = unquote(kv[2]) }
   }
   return { data, body: src.slice(m[0].length) }
 }

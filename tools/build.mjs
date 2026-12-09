@@ -5,6 +5,7 @@
  *   node tools/build.mjs
  *
  * 0. tools/build-pages.mjs: content/pages/*.md → the landing pages (<slug>/index.html).
+ *    tools/build-learn.mjs: content/learn/*.md → the guides (learn/<slug>/), the hub (learn/) and learn/feed.xml.
  * 1. tools/apply-config.mjs: copies siteUrl, WhatsApp, links and settings from js/content.js into every page.
  * 2. sitemap.xml: every indexable page (no `noindex`), each with <lastmod> from git: the date of the last
  *    commit that touched it, or today if it has uncommitted changes.
@@ -22,6 +23,7 @@ const run = (cmd, args) => execFileSync(cmd, args, { cwd: root, encoding: 'utf8'
 
 // 0. Landing pages from Markdown.
 process.stdout.write(run(process.execPath, ['--no-warnings', 'tools/build-pages.mjs']) + '\n')
+process.stdout.write(run(process.execPath, ['--no-warnings', 'tools/build-learn.mjs']) + '\n')
 
 // 1. Settings into the pages.
 process.stdout.write(run(process.execPath, ['--no-warnings', 'tools/apply-config.mjs']) + '\n')
