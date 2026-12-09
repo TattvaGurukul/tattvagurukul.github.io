@@ -799,21 +799,24 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 @media (max-width: 479px) { .hero-art { grid-template-columns: 1fr; } }
 
 /* ---------- Second audit ---------- */
-/* Hero pill: one line on desktop; on phones it breaks only between its three parts. */
-/* Three items, each with its own dot. An item never breaks, so a dot always stays with its words. */
-.hero-pill { flex-wrap: wrap; column-gap: 1.1rem; row-gap: .15rem; border-radius: 1.25rem; line-height: 1.5; max-width: 100%; }
-.hero-pill > span { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
+/* Hero pills: three separate pills ("Live online", "1:1 or small group", "Grades 1–10"), each with its own dot.
+   The row itself has no background; a pill never breaks, so a dot always stays with its words. */
+.hero-pill { flex-wrap: wrap; gap: .5rem; padding: 0; background: none; border-radius: 0; line-height: 1.5; max-width: 100%; }
+.hero-pill > span {
+  display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap;
+  padding: .4rem .95rem; border-radius: 999px; background: var(--sage-100);
+}
 .hero-pill > span::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--sage-600); }
-@media (min-width: 900px) { .hero-pill { flex-wrap: nowrap; border-radius: 999px; } }
+@media (min-width: 900px) { .hero-pill { flex-wrap: nowrap; } }
 .hero-pill .pill-short { display: none; }
 /* Phones: always one line, as wide as its words, shrinking with the screen. */
 @media (max-width: 767px) {
   .hero-pill {
     display: inline-flex; flex-wrap: nowrap; white-space: nowrap; width: auto; max-width: 100%;
     justify-content: flex-start; align-items: center;
-    font-size: clamp(10px, 2.7vw, 12px); letter-spacing: .04em; column-gap: 10px; padding: 8px 14px; border-radius: 999px;
+    font-size: clamp(10px, 2.7vw, 12px); letter-spacing: .04em; gap: 6px;
   }
-  .hero-pill > span { gap: 3px; }
+  .hero-pill > span { gap: 3px; padding: 7px 9px; }
   .hero-pill > span::before { display: block; }
 }
 /* Very narrow phones: shorter labels. */
