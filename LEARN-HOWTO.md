@@ -58,6 +58,8 @@ Normal Markdown, plus a few extras:
 - Simple, warm, parent-friendly words. No em dashes (—).
 - "Grades 1–10", never "Class 1–10". "Math" (US spelling) everywhere except the UK page.
 - At least 3 links to other pages on the site (landing pages, `book.html`, other guides).
+- Guides are found through the sitemap and Search Console, not through the main site: the original pages
+  (home, courses, fees, about, book, privacy) never link to `/learn/`. Link a new guide from other guides only.
 - Only facts you can back up with a source, and only services we really offer. No invented reviews,
   results, prices or claims. If you are unsure, leave it out.
 - Write until the guide is complete; don't pad to reach a word count.
@@ -67,6 +69,7 @@ Normal Markdown, plus a few extras:
 ```
 node tools/build.mjs            # builds everything; warns about title/description length, few links, no sources
 node tools/check-links.mjs .    # every link and anchor must resolve ("BROKEN: none")
+node tools/check-original-links.mjs   # the original pages must not link to the guides
 node tools/check-keywords.mjs   # add the new guide to the KEYWORDS list in this file first
 node tools/seo-audit.mjs        # word counts, headings, structured data
 ```
@@ -82,4 +85,5 @@ git commit -m "Guide: <title>"
 git push
 ```
 
-GitHub Pages publishes it within a few minutes.
+GitHub Pages publishes it within a few minutes. Then, in Google Search Console, submit the new page with
+URL Inspection → Request indexing (and in Bing, "Submit URLs"), and run `node tools/indexnow.mjs`.

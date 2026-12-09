@@ -17,13 +17,16 @@ export const plain = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, 
 export const words = (html) => plain(html.replace(/<(svg|pre)\b[\s\S]*?<\/\1>/g, ' ')).split(/\s+/).filter(Boolean).length
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-// ---------- Header and footer from about.html ----------
+// ---------- Header and footer of the generated pages ----------
+// The landing pages and guides have their own header and footer (with "Guides" and the "Classes" column),
+// kept in tools/lib/chrome-header.html and chrome-footer.html, written with links relative to the site root.
+// The original pages (index, about, ...) don't link to the generated pages; those are found via the sitemap.
 const about = readFileSync(join(root, 'about.html'), 'utf8')
 export const cssHref = about.match(/<link rel="stylesheet" href="([^"]+)">/)[1]
-const header = about.slice(about.indexOf('<a class="skip-link"'), about.indexOf('</header>') + '</header>'.length)
-const footer = about.slice(about.indexOf('<footer'), about.indexOf('</body>')).trimEnd()
+const header = readFileSync(join(root, 'tools/lib/chrome-header.html'), 'utf8').trim()
+const footer = readFileSync(join(root, 'tools/lib/chrome-footer.html'), 'utf8').trimEnd()
 
-/** Makes the relative links of about.html work from a page in a sub-folder (prefix "../", "../../"). */
+/** Makes the root-relative links of the header and footer work from a page in a sub-folder (prefix "../", "../../"). */
 export function relocate(html, prefix) {
   return html
     .replace(/\saria-current="page"/g, '')

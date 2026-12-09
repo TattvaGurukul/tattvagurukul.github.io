@@ -40,6 +40,12 @@ Intent: **C** commercial (comparing tutors), **T** transactional (ready to book)
 - `/online-tutoring-for-indian-families-abroad/` is one page for all countries, with no per-country or
   per-city clone pages.
 
+> **How these pages are found.** The six landing pages, the `/learn/` hub and the guides are for search
+> engines. The original pages (home, courses, fees, about, book, privacy, 404) don't link to them, so visitors
+> to the main site see it as it was. They are discovered only through `sitemap.xml` and Google Search Console
+> / Bing Webmaster Tools. The new pages link to each other and to the original pages. Never add a link from an
+> original page to a new page: `node tools/check-original-links.mjs` checks this.
+
 ## 3. Guides in /learn/ (Phase 4, live)
 
 | URL | Guide | Primary keyword | Cluster | Links to |
@@ -56,7 +62,7 @@ Intent: **C** commercial (comparing tutors), **T** transactional (ready to book)
 | `/learn/choose-an-online-tutor/` | How to choose an online tutor: a parent's checklist | how to choose an online tutor | G | all landing pages, fees, book |
 
 The hub `/learn/` targets "guides for parents: math, coding and AI". Every guide also links to two or three
-other guides. `tools/check-keywords.mjs` checks each guide's keyword in the title, H1, first 100 words, an H2,
+other guides. ("Links to" means links from the guide; nothing on the original pages links back.) `tools/check-keywords.mjs` checks each guide's keyword in the title, H1, first 100 words, an H2,
 the description and the URL. ("π" is the topic of its guide, so its density warning is expected.)
 
 ## 4. Not used until Abhinav confirms the service

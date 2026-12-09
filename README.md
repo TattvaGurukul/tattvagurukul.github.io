@@ -27,6 +27,8 @@ content/pages/*.md          the six landing pages: edit these, never the generat
 tools/apply-config.mjs      the settings step of the build (see "Fill in your details")
 tools/seo-audit.mjs         SEO audit of the static HTML (see SEO-AUDIT.md)
 tools/check-links.mjs       finds broken links and missing files: node tools/check-links.mjs .
+tools/check-original-links.mjs  checks the original pages don't link to the landing pages or /learn/
+tools/lib/chrome-*.html     the header and footer of the landing pages and guides (not of the original pages)
 sitemap.xml  robots.txt  favicon.ico  site.webmanifest   (sitemap.xml and robots.txt are generated)
 ```
 
@@ -158,7 +160,9 @@ Each section stays hidden until its list has at least one real entry.
 
 Each page is a plain HTML file; edit the text between the tags. The **header, footer and
 floating WhatsApp button are the same in all 8 pages**: if you change one, make the same change
-in each file (a find-and-replace across files in your editor does it).
+in each file (a find-and-replace across files in your editor does it). The landing pages and guides are
+different: their header and footer (which add "Guides" and a "Classes" column) come from
+`tools/lib/chrome-header.html` and `chrome-footer.html`, and `node tools/build.mjs` applies them.
 
 Parent reviews: add real ones on `index.html` where it says `<!-- REVIEWS: add real parent reviews here -->`.
 

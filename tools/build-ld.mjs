@@ -9,6 +9,7 @@
  * - Names, links and contact details come from js/content.js (CONFIG), so they follow the settings.
  * - FAQ data is read from the page's own visible questions (<details class="t-acc">), skipping hidden ones,
  *   so it always matches what visitors see.
+ * - No BreadcrumbList: these pages show no breadcrumbs (the generated pages do, and have their own).
  * - The organization, website and founder have fixed @ids (site/#organization, /#website, /#founder) that
  *   the landing pages and guides point to.
  *
@@ -16,7 +17,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { root, CONFIG, site, COUNTRIES, breadcrumbLd } from './lib/site.mjs'
+import { root, CONFIG, site, COUNTRIES } from './lib/site.mjs'
 
 export const ORG = `${site}/#organization`
 export const WEBSITE = `${site}/#website`
@@ -104,7 +105,6 @@ function faqFrom(html) {
   }] : []
 }
 
-const crumbs = (name, file) => ({ ...breadcrumbLd([['Home', home], [name, `${site}/${file}`]]), '@id': `${site}/${file}#breadcrumb` })
 
 function course(id, name, serviceType, description, url) {
   return {
@@ -121,12 +121,11 @@ const PAGES = {
     ...faqFrom(html),
   ],
   'about.html': (html, f) => [
-    webPage(html, f, 'AboutPage', { about: orgRef, mainEntity: orgRef, breadcrumb: { '@id': `${site}/${f}#breadcrumb` } }),
+    webPage(html, f, 'AboutPage', { about: orgRef, mainEntity: orgRef }),
     founder,
-    crumbs('About', f),
   ],
   'courses.html': (html, f) => [
-    webPage(html, f, 'WebPage', { breadcrumb: { '@id': `${site}/${f}#breadcrumb` }, mainEntity: { '@id': `${site}/courses.html#courses` } }),
+    webPage(html, f, 'WebPage', { mainEntity: { '@id': `${site}/courses.html#courses` } }),
     {
       '@type': 'ItemList', '@id': `${site}/courses.html#courses`, name: 'Math, coding and AI courses for kids',
       itemListElement: [
@@ -135,11 +134,10 @@ const PAGES = {
         course('ai', 'AI classes for kids, Grades 5–10', 'Artificial intelligence classes', 'Live, project-based classes on how AI works and how to use it wisely, for Grades 5–10. One-on-one or small groups of up to 4.', `${site}/courses.html#ai`),
       ].map((item, i) => ({ '@type': 'ListItem', position: i + 1, item })),
     },
-    crumbs('Courses', f),
   ],
-  'fees.html': (html, f) => [webPage(html, f, 'WebPage', { breadcrumb: { '@id': `${site}/${f}#breadcrumb` } }), ...faqFrom(html), crumbs('Fees', f)],
-  'book.html': (html, f) => [webPage(html, f, 'ContactPage', { about: orgRef, breadcrumb: { '@id': `${site}/${f}#breadcrumb` } }), crumbs('Book a free demo', f)],
-  'privacy.html': (html, f) => [webPage(html, f, 'WebPage', { breadcrumb: { '@id': `${site}/${f}#breadcrumb` } }), crumbs('Privacy', f)],
+  'fees.html': (html, f) => [webPage(html, f, 'WebPage', {}), ...faqFrom(html)],
+  'book.html': (html, f) => [webPage(html, f, 'ContactPage', { about: orgRef })],
+  'privacy.html': (html, f) => [webPage(html, f, 'WebPage', {})],
 }
 
 const LD = /\n?<script type="application\/ld\+json">[\s\S]*?<\/script>/g

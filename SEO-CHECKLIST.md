@@ -4,13 +4,21 @@ What to do once, what to check every time you publish, and what to look at each 
 are in `tools/` and described in `README.md`. Keywords per page are in `KEYWORDS.md`; how to add a guide is in
 `LEARN-HOWTO.md`.
 
+> **How the landing pages and guides are found.** The six landing pages, the `/learn/` hub and the guides are for search
+> engines. The original pages (home, courses, fees, about, book, privacy, 404) don't link to them, so visitors
+> to the main site see it as it was. They are discovered only through `sitemap.xml` and Google Search Console
+> / Bing Webmaster Tools. The new pages link to each other and to the original pages. Never add a link from an
+> original page to a new page: `node tools/check-original-links.mjs` checks this.
+
 ## 1. One-time setup (needs your accounts)
 
 - [ ] **Google Search Console:** add `https://tattvagurukul.github.io/` as a URL-prefix property, choose the
       "HTML tag" method, put the code in `googleSiteVerification` in `js/content.js`, run `node tools/build.mjs`,
       commit, push, wait for the deploy, press Verify.
-- [ ] **Submit the sitemap** in Search Console: `sitemap.xml`. Then use "URL inspection → Request indexing" for
-      the home page, the six landing pages and `/learn/`.
+- [ ] **Submit the sitemap** in Search Console: `sitemap.xml`. Also submit `learn/feed.xml` as a second sitemap
+      (Search Console accepts RSS feeds), so new guides are found quickly.
+- [ ] **Submit each new page with URL Inspection → Request indexing:** the home page, the six landing pages,
+      `/learn/` and each of the ten guides. These pages aren't linked from the main site, so this matters.
 - [ ] **Bing Webmaster Tools:** import the site from Search Console (quickest), or use `bingSiteVerification`.
 - [ ] **IndexNow:** once the site is verified in Bing, run `node tools/indexnow.mjs --all` one time.
 - [ ] **GoatCounter:** make a free account and put its code in `analyticsId`. Build, commit, push. The privacy
@@ -31,10 +39,13 @@ are in `tools/` and described in `README.md`. Keywords per page are in `KEYWORDS
       Not offered (don't mention): GCSE, SAT, 11+, AP, CBSE, IGCSE, Vedic/abacus, Roblox, Minecraft, C++, Java.
 - [ ] Online only: no address, no city, no offline classes.
 - [ ] At least 3 links to other pages on the site, and a link to the free demo.
+- [ ] A new landing page or guide: link to it only from other landing pages and guides, never from the
+      original pages (home, courses, fees, about, book, privacy, 404).
 
 **Build and checks**
 - [ ] `node tools/build.mjs`: builds pages, guides, structured data, minified CSS, sitemap and robots.txt.
 - [ ] `node tools/check-links.mjs .` → "BROKEN: none".
+- [ ] `node tools/check-original-links.mjs` → "no original page links to a landing page or /learn/".
 - [ ] `node tools/check-keywords.mjs` → every line ✓ (add new pages to its list).
 - [ ] `node tools/seo-audit.mjs` → one H1, no heading skips, JSON-LD parses.
 - [ ] Changed `css/styles.css`? Bump `?v=` in every page's stylesheet link (search for `styles.min.css?v=`).
@@ -44,7 +55,8 @@ are in `tools/` and described in `README.md`. Keywords per page are in `KEYWORDS
 - [ ] Wait for the GitHub Pages deploy (a minute or two), then open the live page.
 - [ ] New or important page: check its structured data at <https://validator.schema.org> and
       <https://search.google.com/test/rich-results>.
-- [ ] `node tools/indexnow.mjs`, and "Request indexing" in Search Console for a new page.
+- [ ] **Submit each new page with URL Inspection → Request indexing** in Search Console (and Bing's "Submit
+      URLs"), then `node tools/indexnow.mjs`.
 
 ## 3. Every month (about 30 minutes)
 
@@ -54,7 +66,7 @@ are in `tools/` and described in `README.md`. Keywords per page are in `KEYWORDS
 - [ ] **Search Console → Core Web Vitals and HTTPS:** should stay "Good".
 - [ ] **GoatCounter:** most visited pages, and which pages lead to WhatsApp and "Book a demo" clicks.
 - [ ] **One new guide** for a question parents really ask you (see `LEARN-HOWTO.md`). Link to it from one or
-      two related pages.
+      two related guides or landing pages (not from the original pages), and request indexing.
 - [ ] **Refresh one old page:** facts still right, links still work, add what parents asked about recently.
       Set `updated:` in a guide's front matter when you make a real change.
 
