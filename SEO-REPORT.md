@@ -4,6 +4,19 @@ The SEO build, Phases 0–9, finished on 2026-12-09. Everything below is live at
 was checked on the live site unless it says otherwise. The starting point is in `SEO-AUDIT.md`. Ongoing work is in
 `SEO-CHECKLIST.md`.
 
+> **Change of plan (after Phase 9, commit `ad08b78`): a minimal main site.** The original pages (home, courses,
+> fees, about, book, privacy, 404) look and link as they did before the SEO work. Their improved text (titles,
+> descriptions, weekly updates, FAQs, "Math", syllabus names) stays. They no longer have:
+> - the "Guides" link (header and footer) or the "Classes" footer column;
+> - the course-page links to landing pages, or the home FAQ link to the Indian families page;
+> - visible breadcrumbs, or the BreadcrumbList data that went with them.
+>
+> The 6 landing pages, the guides hub, the 10 guides and the RSS feed stay live, indexable and in `sitemap.xml`,
+> with their own header, footer and breadcrumbs (`tools/lib/chrome-*.html`). They link to each other and to the
+> original pages, and they're found through the sitemap and Search Console only. Nothing is hidden with CSS:
+> the links were taken out of the HTML. `tools/check-original-links.mjs` confirms no original page links to a
+> new page, and the live site was checked the same way.
+
 ## Before and after
 
 | | Before (Phase 0) | After (Phase 9) |
@@ -29,8 +42,8 @@ TBT < 200 ms. Every page meets every target. Raw reports are in `audit/lighthous
 | 0 | Audit of the site as it was, plus the audit tools (`tools/seo-audit.mjs`, `tools/check-links.mjs`) | `842d0c0` |
 | 1 | Technical SEO: titles, descriptions, canonicals, Open Graph, sitemap with real dates, robots.txt, web manifest, icons, a lighter font, a smaller share image; copy fixes (US "Math", weekly updates) | `b0c403c` |
 | 2 | Keyword map (`KEYWORDS.md`), keyword check (`tools/check-keywords.mjs`), page copy rewritten around it | `8a1dfe2`, `0bb41f2` |
-| 3 | Six landing pages from Markdown (`content/pages/`): online math tutor (US), maths tutor (UK), IB math tutor, coding classes, AI classes, Indian families abroad. Each has 2,400+ words of real sections, diagrams, FAQs and schema. Footer "Classes" column. | `f23436c`, `a252c7d` |
-| 4 | `/learn/`: ten guides for parents (2,000–2,700 words on the page), a hub and an RSS feed, all built from `content/learn/`. "Guides" in the header and footer. `LEARN-HOWTO.md`. Your Phase 3 answers: founder method line, Hindi option, named AI tools. | `f942fb9`–`9353990` |
+| 3 | Six landing pages from Markdown (`content/pages/`): online math tutor (US), maths tutor (UK), IB math tutor, coding classes, AI classes, Indian families abroad. Each has 2,400+ words of real sections, diagrams, FAQs and schema. Footer "Classes" column (now on the new pages only). | `f23436c`, `a252c7d` |
+| 4 | `/learn/`: ten guides for parents (2,000–2,700 words on the page), a hub and an RSS feed, all built from `content/learn/`. "Guides" in the header and footer (now on the new pages only). `LEARN-HOWTO.md`. Your Phase 3 answers: founder method line, Hindi option, named AI tools. | `f942fb9`–`9353990` |
 | 5 | Structured data for the hand-written pages from the build (`tools/build-ld.mjs`), with one linked organization, website and founder across the site | `aed90cb`, `5eb7435` |
 | 6 | CSS minified by the build (`tools/minify-css.mjs`). Screenshots of 5 pages at 2 widths compared pixel by pixel: identical. | `978b29f` |
 | 7 | Analytics events, a privacy page that matches, Google/Bing verification settings, IndexNow | `f01b8b0` |
@@ -42,11 +55,11 @@ TBT < 200 ms. Every page meets every target. Raw reports are in `audit/lighthous
 | Pages | Types |
 |---|---|
 | Home | EducationalOrganization (with `sameAs` Instagram, `contactPoint` WhatsApp, English and Hindi, 6 countries), WebSite, Person (founder, no photo), WebPage, FAQPage |
-| About | AboutPage, Person, BreadcrumbList |
-| Courses | WebPage, ItemList of 3 Services (Math, Coding, AI), BreadcrumbList |
-| Fees | WebPage, FAQPage, BreadcrumbList |
-| Book | ContactPage, BreadcrumbList |
-| Privacy | WebPage, BreadcrumbList |
+| About | AboutPage, Person |
+| Courses | WebPage, ItemList of 3 Services (Math, Coding, AI) |
+| Fees | WebPage, FAQPage |
+| Book | ContactPage |
+| Privacy | WebPage |
 | 6 landing pages | Service, FAQPage, BreadcrumbList |
 | Guides hub | CollectionPage with ItemList, BreadcrumbList |
 | 10 guides | BlogPosting (author = the founder, publisher = the organization), FAQPage, BreadcrumbList |
@@ -60,6 +73,7 @@ rating, price or address data, because none of those are on the site.
 |---|---|
 | All 23 sitemap pages, the feed, robots.txt, the stylesheet, the IndexNow key file | 200 on the live site; an unknown address gives the 404 page |
 | Links and anchors (`tools/check-links.mjs`) | none broken |
+| Original pages → new pages (`tools/check-original-links.mjs`, and on the live site) | no links |
 | Keyword placement (`tools/check-keywords.mjs`) | 21 of 21 pages pass |
 | Headings and JSON-LD (`tools/seo-audit.mjs`) | one H1 per page, no skipped levels, every JSON-LD block parses, every `@id` reference resolves |
 | House rules scan (em dashes, "Class 1–10", excluded services, address, founder photo, review schema, hreflang, LocalBusiness) | clean. Two deliberate mentions: the mental math FAQ says the tricks are ordinary arithmetic rather than Vedic math, and the Scratch guide says we teach Scratch and Python when parents ask about Java or C++. Neither promises a service. |
