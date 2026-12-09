@@ -37,7 +37,9 @@
   --font-sign: 'Dancing Script', 'Fraunces', cursive; /* the founder signature */
   --font-num: 'Fraunces', Georgia, serif;
   --font-head: 'Fraunces', Georgia, serif;
-  --head-soft: 'SOFT' 50, 'WONK' 0; /* Fraunces: soft, friendly, no wonky letters */
+  /* Fraunces: soft, friendly, no wonky letters. Optical size fixed at 24: at its automatic large sizes the
+     hairlines (the f's hook, the joins in a/m/n) get thinner than a pixel and break up on 100% Windows screens. */
+  --head-soft: 'SOFT' 50, 'WONK' 0, 'opsz' 24;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --radius: 24px;
