@@ -460,6 +460,53 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .prose { max-width: 46rem; }
 .prose h2 { font-size: 1.5rem; margin-top: 2.25rem; }
 
+/* ---------- Long pages (landing pages and guides, built from content/) ---------- */
+.page-head .pill-list { margin: 1.5rem 0 0; }
+.toc { margin-top: 2rem; max-width: 46rem; background: var(--white); border: 1px solid var(--sage-200); border-radius: var(--radius-sm); padding: 1.1rem 1.4rem 1.2rem; }
+.toc-title { margin: 0 0 .5rem; font-size: .8125rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sage-700); }
+.toc ol { margin: 0; padding-left: 1.25rem; columns: 2 17rem; column-gap: 2.5rem; }
+.toc li { margin: .3rem 0; break-inside: avoid; }
+.toc a { color: var(--sage-800); }
+.longform > :is(h2, h3, p, ul:not([class]), ol:not([class]), figure, aside, pre, .table-wrap, .faq) { max-width: 46rem; }
+.longform > h2 { margin-bottom: 1.25rem; }
+.longform h3 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
+.longform :is(ul, ol):not([class]) { padding-left: 1.25rem; }
+.longform :is(ul, ol):not([class]) > li + li { margin-top: .4rem; }
+.longform > .how-steps, .longform > .band-grid, .longform > .faq { margin: 1.75rem 0; }
+.longform .how-steps h3 { font-size: 1.15rem; margin: .75rem 0 .35rem; }
+.longform .how-steps p { margin: 0; }
+@media (min-width: 1024px) { .how-steps:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(5, 1fr); } }
+.longform code { font-size: .9em; background: var(--sage-100); padding: .1em .35em; border-radius: 6px; }
+.longform pre { background: var(--forest); color: var(--cream); padding: 1rem 1.25rem; border-radius: var(--radius-sm); overflow-x: auto; font-size: .92rem; line-height: 1.6; }
+.longform pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.band-grid { display: grid; gap: 1rem; }
+@media (min-width: 600px) { .band-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .band-grid { grid-template-columns: repeat(3, 1fr); } }
+.band-card { background: var(--white); border: 1px solid var(--sage-200); border-radius: var(--radius-sm); padding: 1.25rem 1.4rem; }
+.band-card h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.band-card ul { margin: .5rem 0 0; padding-left: 1.1rem; }
+.band-card li + li { margin-top: .3rem; }
+.band-card > :last-child { margin-bottom: 0; }
+.band-link { display: flex; flex-direction: column; color: var(--forest); text-decoration: none; transition: box-shadow .2s ease, transform .2s ease; }
+.band-link:hover { box-shadow: var(--shadow); transform: translateY(-2px); color: var(--forest); }
+.band-link p { flex: 1; margin: 0 0 .75rem; color: #4a5a45; }
+.note { background: var(--sage-100); border-left: 4px solid var(--sage-600); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+.note > :first-child { margin-top: 0; }
+.note > :last-child { margin-bottom: 0; }
+.worked { margin: 1.75rem 0; background: var(--white); border: 1px solid var(--sage-200); border-radius: var(--radius-sm); padding: 1.25rem; }
+/* Diagrams are drawn 480 units wide with text of 22 units or more, so it stays at least 13px on a phone. */
+.worked svg { display: block; width: 100%; height: auto; max-width: 30rem; margin: 0 auto; }
+@media (max-width: 599px) { .worked { padding: 1rem .75rem; } }
+.worked figcaption { margin-top: .9rem; font-size: .95rem; color: #4a5a45; }
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--sage-200); border-radius: var(--radius-sm); background: var(--white); }
+.compare { width: 100%; border-collapse: collapse; font-size: .975rem; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: .75rem .9rem; border-bottom: 1px solid var(--sage-200); }
+.compare thead th { background: var(--sage-100); font-weight: 600; }
+.compare tbody th { font-weight: 600; }
+.compare tbody tr:last-child > * { border-bottom: 0; }
+.subject-more { margin: 1rem 0 0; font-size: .975rem; }
+.subject-more a { color: var(--sage-800); }
+
 /* ---------- Footer ---------- */
 .site-footer { background: var(--forest); color: var(--sage-200); padding: clamp(3rem, 6vw, 4.5rem) 0 1.75rem; }
 .footer-grid { display: grid; gap: 2.25rem; grid-template-columns: 1fr 1fr; }
@@ -843,6 +890,15 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 /* Footer: three columns while there are no social links. */
 @media (min-width: 900px) {
   .footer-grid:not(:has(.footer-social li:not([hidden]))) { grid-template-columns: 1.4fr 1fr 1.2fr; }
+}
+/* Footer with the "Classes" column: the logo gets its own row until there is room for five columns. */
+@media (min-width: 900px) {
+  .footer-grid:has(.footer-classes) { grid-template-columns: 1fr 1.3fr 1.3fr .8fr; }
+  .footer-grid:has(.footer-classes) .footer-brand { grid-column: 1 / -1; }
+}
+@media (min-width: 1200px) {
+  .footer-grid:has(.footer-classes) { grid-template-columns: 1.35fr .8fr 1.25fr 1.25fr .7fr; }
+  .footer-grid:has(.footer-classes) .footer-brand { grid-column: auto; }
 }
 
 /* About: everything starts at the left edge of the container; long text keeps a readable width. */

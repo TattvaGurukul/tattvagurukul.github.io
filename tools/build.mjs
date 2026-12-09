@@ -4,10 +4,11 @@
  *
  *   node tools/build.mjs
  *
+ * 0. tools/build-pages.mjs: content/pages/*.md → the landing pages (<slug>/index.html).
  * 1. tools/apply-config.mjs: copies siteUrl, WhatsApp, links and settings from js/content.js into every page.
  * 2. sitemap.xml: every indexable page (no `noindex`), each with <lastmod> from git: the date of the last
  *    commit that touched it, or today if it has uncommitted changes.
- * 3. robots.txt: allow everything, point to the sitemap.
+ * 3. robots.txt: allow the site, keep crawlers out of the sources (content/, tools/, *.md), point to the sitemap.
  *
  * A custom domain later is one change: set siteUrl in js/content.js, then run this. No packages needed (Node 18+).
  */
@@ -18,6 +19,9 @@ import { execFileSync } from 'node:child_process'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const run = (cmd, args) => execFileSync(cmd, args, { cwd: root, encoding: 'utf8' }).trim()
+
+// 0. Landing pages from Markdown.
+process.stdout.write(run(process.execPath, ['--no-warnings', 'tools/build-pages.mjs']) + '\n')
 
 // 1. Settings into the pages.
 process.stdout.write(run(process.execPath, ['--no-warnings', 'tools/apply-config.mjs']) + '\n')
@@ -57,6 +61,9 @@ console.log(`sitemap.xml: ${entries.length} pages`)
 // 3. robots.txt
 writeFileSync(join(root, 'robots.txt'), `User-agent: *
 Allow: /
+Disallow: /content/
+Disallow: /tools/
+Disallow: /*.md$
 
 Sitemap: ${siteUrl}/sitemap.xml
 `)

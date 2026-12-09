@@ -15,6 +15,10 @@ assets/brand/               logos and icons
 assets/img/                 photos and the social-sharing image
 assets/fonts/               Amita (wordmark), Dancing Script (signature), Fraunces, Plus Jakarta Sans as .woff2 (self-hosted) + their licences
 tools/build.mjs             run before every commit: settings into pages, sitemap.xml (dates from git), robots.txt
+tools/build-pages.mjs       the landing pages: content/pages/<slug>.md → <slug>/index.html (run by build.mjs)
+tools/lib/md.mjs            the small Markdown renderer it uses (format described at the top of the file)
+tools/check-keywords.mjs    checks each page's main keyword placement (see KEYWORDS.md)
+content/pages/*.md          the six landing pages: edit these, never the generated <slug>/index.html
 tools/apply-config.mjs      the settings step of the build (see "Fill in your details")
 tools/seo-audit.mjs         SEO audit of the static HTML (see SEO-AUDIT.md)
 tools/check-links.mjs       finds broken links and missing files: node tools/check-links.mjs .

@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /content/
+Disallow: /tools/
+Disallow: /*.md$
 
 Sitemap: https://tattvagurukul.github.io/sitemap.xml
