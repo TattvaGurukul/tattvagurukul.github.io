@@ -108,15 +108,18 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .btn {
   --btn-bg: var(--sage-800);
   display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
-  min-height: 46px; padding: .7rem 1.4rem;
+  /* Plus Jakarta Sans sits its letters low in the line, and labels are mostly lowercase: the label is lifted
+     1px (--btn-lift) so it looks centred. Total padding, and so the height, is unchanged. */
+  --btn-lift: 1px;
+  min-height: 46px; padding: calc(.7rem - var(--btn-lift)) 1.4rem calc(.7rem + var(--btn-lift));
   border-radius: 12px; border: 1px solid transparent;
   font: 600 1rem/1.2 var(--font-body); letter-spacing: .01em;
   text-decoration: none; cursor: pointer; white-space: nowrap;
   transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 .btn svg { width: 1.25em; height: 1.25em; flex: none; }
-.btn-sm { min-height: 40px; padding: .45rem 1.1rem; font-size: .9375rem; border-radius: 10px; }
-.btn-lg { min-height: 50px; padding: .8rem 1.6rem; font-size: 1rem; }
+.btn-sm { min-height: 40px; padding: calc(.45rem - var(--btn-lift)) 1.1rem calc(.45rem + var(--btn-lift)); font-size: .9375rem; border-radius: 10px; }
+.btn-lg { min-height: 50px; padding: calc(.8rem - var(--btn-lift)) 1.6rem calc(.8rem + var(--btn-lift)); font-size: 1rem; }
 
 .btn-primary { background: var(--sage-800); color: var(--white); }
 .btn-primary:hover { background: var(--forest); color: var(--white); }
