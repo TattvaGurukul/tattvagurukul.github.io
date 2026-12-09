@@ -2,7 +2,7 @@
  * Visitor counts with GoatCounter (https://www.goatcounter.com): no cookies, no personal data.
  * Off until content.js has analyticsId (your GoatCounter code, e.g. 'tattvagurukul' for
  * tattvagurukul.goatcounter.com). Counts every page, page swaps included, and every WhatsApp
- * click as an event named like "whatsapp: Maths (courses)". Never counts on localhost.
+ * click as an event named like "whatsapp: Math (courses)". Never counts on localhost.
  */
 import { CONFIG } from './content.js'
 

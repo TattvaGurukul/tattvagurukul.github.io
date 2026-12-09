@@ -4,7 +4,7 @@
 import { CONFIG } from '../content.js'
 import { hasNumber, waHref, waMessage } from '../whatsapp.js'
 
-const SUBJECTS = { maths: 'Maths', coding: 'Coding', ai: 'AI' }
+const SUBJECTS = { maths: 'Math', coding: 'Coding', ai: 'AI' }
 // ?format= values we accept, and the words they put in the message and the form.
 const FORMATS = { 'one-on-one': 'One-on-one', group: 'Small group' }
 const FORMAT_ALIASES = { oneonone: 'one-on-one', '1on1': 'one-on-one', '1-1': 'one-on-one', one: 'one-on-one', 'small-group': 'group', smallgroup: 'group', small: 'group' }

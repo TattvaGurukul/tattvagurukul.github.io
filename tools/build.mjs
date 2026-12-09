@@ -1,0 +1,63 @@
+#!/usr/bin/env node
+/*
+ * Build: run this after editing pages or js/content.js, before committing.
+ *
+ *   node tools/build.mjs
+ *
+ * 1. tools/apply-config.mjs: copies siteUrl, WhatsApp, links and settings from js/content.js into every page.
+ * 2. sitemap.xml: every indexable page (no `noindex`), each with <lastmod> from git: the date of the last
+ *    commit that touched it, or today if it has uncommitted changes.
+ * 3. robots.txt: allow everything, point to the sitemap.
+ *
+ * A custom domain later is one change: set siteUrl in js/content.js, then run this. No packages needed (Node 18+).
+ */
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { execFileSync } from 'node:child_process'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const run = (cmd, args) => execFileSync(cmd, args, { cwd: root, encoding: 'utf8' }).trim()
+
+// 1. Settings into the pages.
+process.stdout.write(run(process.execPath, ['--no-warnings', 'tools/apply-config.mjs']) + '\n')
+
+const source = readFileSync(join(root, 'js/content.js'), 'utf8')
+const { CONFIG } = await import('data:text/javascript;charset=utf-8,' + encodeURIComponent(source))
+const siteUrl = String(CONFIG.siteUrl || '').replace(/\/+$/, '')
+
+// 2. Sitemap.
+const SKIP = new Set(['.git', 'node_modules', 'tools', 'audit', 'content'])
+const pages = (dir) => readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => {
+  const rel = dir ? `${dir}/${e.name}` : e.name
+  if (e.isDirectory()) return SKIP.has(e.name) ? [] : pages(rel)
+  return e.name.endsWith('.html') && !e.name.endsWith('.tmp.html') ? [rel] : []
+})
+const today = new Date().toISOString().slice(0, 10)
+function lastmod(file) {
+  try {
+    if (run('git', ['status', '--porcelain', '--', file])) return today // changed since the last commit
+    return run('git', ['log', '-1', '--format=%cs', '--', file]) || today
+  } catch { return today }
+}
+const urlOf = (file) => `${siteUrl}/${file.replace(/(^|\/)index\.html$/, '$1')}`
+const entries = pages('')
+  .filter((f) => f !== '404.html')
+  .filter((f) => !/<meta name="robots" content="[^"]*noindex/i.test(readFileSync(join(root, f), 'utf8')))
+  // Home first, then top-level pages, then folders; alphabetical within each.
+  .sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.split('/').length - b.split('/').length || a.localeCompare(b)))
+  .map((f) => `  <url><loc>${urlOf(f)}</loc><lastmod>${lastmod(f)}</lastmod></url>`)
+writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.join('\n')}
+</urlset>
+`)
+console.log(`sitemap.xml: ${entries.length} pages`)
+
+// 3. robots.txt
+writeFileSync(join(root, 'robots.txt'), `User-agent: *
+Allow: /
+
+Sitemap: ${siteUrl}/sitemap.xml
+`)
+console.log('robots.txt written')

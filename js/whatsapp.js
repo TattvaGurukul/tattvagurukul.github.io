@@ -8,7 +8,7 @@ export const hasNumber = () => digits(CONFIG.whatsappNumber).length >= 8
 
 /**
  * A message from content.js (whatsappText unless another key is given, e.g. 'whatsappFeesText'), with the
- * subject ('Maths', 'Coding', 'AI') and the class format ('One-on-one', 'Small group') filled in when given.
+ * subject ('Math', 'Coding', 'AI') and the class format ('One-on-one', 'Small group') filled in when given.
  */
 export function waMessage(subject = '', format = '', key = 'whatsappText') {
   let text = CONFIG[key] || CONFIG.whatsappText

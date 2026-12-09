@@ -7,7 +7,7 @@
  *   data-cfg-needs="recordingPolicy=never"   shown only when the setting is exactly 'never'
  *   data-cfg-not="recordingPolicy=never"     hidden when the setting is exactly 'never'
  *   data-cfg="platform"                      its text becomes the setting
- *   data-cfg-src="founderPhoto"              its src becomes the setting
+ *   data-cfg-src="somePath"                  its src becomes the setting
  */
 
 /** The value at a dotted path, e.g. 'policies.reschedule'. */

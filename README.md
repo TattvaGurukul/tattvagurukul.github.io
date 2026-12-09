@@ -14,8 +14,11 @@ js/pages/fees.js, book.js   the format and currency switches; the booking page
 assets/brand/               logos and icons
 assets/img/                 photos and the social-sharing image
 assets/fonts/               Amita (wordmark), Dancing Script (signature), Fraunces, Plus Jakarta Sans as .woff2 (self-hosted) + their licences
-tools/apply-config.mjs      optional helper (see "Fill in your details")
-sitemap.xml  robots.txt  favicon.ico
+tools/build.mjs             run before every commit: settings into pages, sitemap.xml (dates from git), robots.txt
+tools/apply-config.mjs      the settings step of the build (see "Fill in your details")
+tools/seo-audit.mjs         SEO audit of the static HTML (see SEO-AUDIT.md)
+tools/check-links.mjs       finds broken links and missing files: node tools/check-links.mjs .
+sitemap.xml  robots.txt  favicon.ico  site.webmanifest   (sitemap.xml and robots.txt are generated)
 ```
 
 ---
@@ -42,13 +45,14 @@ and open <http://localhost:8000>. Stop it with Ctrl+C.
    - `links`: Instagram, YouTube, email
    - `prices`: see below
    - `platform`, `minAge`, `curriculum` (courses page), `policies` (fees FAQ), `recordingPolicy`
-     (home stats), `founderPhoto` (about and home): each line or question stays hidden until it is filled in
+     (home stats): each line or question stays hidden until it is filled in. There is no founder photo on purpose: the emblem stands in its place
    - `formspreeEndpoint`: optional, see below
-2. Run once, from this folder (needs Node.js 18+; no packages):
+2. Run the build, from this folder (needs Node.js 18+; no packages):
    ```
-   node tools/apply-config.mjs
+   node tools/build.mjs
    ```
-   It copies the domain, the WhatsApp number and the links into every page, `sitemap.xml` and
+   It runs `tools/apply-config.mjs`, which copies the domain, the WhatsApp number and the links into every page
+   (folders included), then regenerates `sitemap.xml` (each page dated by its last git commit) and
    `robots.txt`, so search engines and visitors without JavaScript see the same details. It tells you
    which settings are still empty, and it is safe to run again after every change.
    (Without it, the site still works for normal visitors: JavaScript reads `content.js` directly.)

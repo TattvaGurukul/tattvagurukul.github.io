@@ -6,10 +6,10 @@
   src: url('../assets/fonts/amita-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Dancing Script'; font-style: normal; font-weight: 400 700; font-display: swap;
   src: url('../assets/fonts/dancing-script-600-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url('../assets/fonts/fraunces-var-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url('../assets/fonts/fraunces-var-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('../assets/fonts/fraunces-opsz24-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('../assets/fonts/fraunces-opsz24-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap;
   src: url('../assets/fonts/jakarta-var-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap;
@@ -349,6 +349,12 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 /* ---------- Page head (inner pages) ---------- */
 .page-head { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
 .page-head h1 { margin-top: .25rem; }
+/* Breadcrumbs on inner pages: Home › Page. sage-700 on cream is 5.35:1. */
+.breadcrumbs { margin: 0 0 1rem; font-size: .875rem; color: var(--sage-700); }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.breadcrumbs li + li::before { content: "›"; margin-right: .35rem; color: var(--sage-600); }
+.breadcrumbs a { color: var(--sage-700); text-decoration: underline; text-underline-offset: 2px; }
+.breadcrumbs a:hover { color: var(--forest); }
 
 /* ---------- Courses page ---------- */
 .subject { padding: var(--section) 0; }
@@ -753,7 +759,8 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 
 /* Fees: format caption under the switches */
 .format-caption { margin: -1rem 0 2rem; color: var(--sage-700); max-width: 44rem; }
-.switches .currency small { font-size: .8em; opacity: .8; }
+.switches .currency small { font-size: .8em; color: var(--sage-700); } /* 4.83:1 on sage-100 */
+.switches .currency input:checked + span small { color: inherit; }
 
 /* ---------- Group 3: information ---------- */
 .curriculum-note { margin: .6rem 0 0; font-size: .9rem; color: var(--sage-700); }
@@ -841,11 +848,15 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 /* About: everything starts at the left edge of the container; long text keeps a readable width. */
 .measure { max-width: 48rem; }
 
-/* Founder photo (about) and avatar (home): only when content.js has founderPhoto. */
+/* Founder spot (about, 120 px) and avatar (home, 56 px): round frames, now holding the emblem (no photos). */
 .founder-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--white); box-shadow: var(--shadow); }
 @media (min-width: 700px) {
   .founder-wrap:has(.founder-photo:not([hidden])) { grid-template-columns: 120px minmax(0, 46rem); gap: 2.5rem; align-items: start; }
 }
+/* The founder's place shows the emblem (no photos): contained, on white, not cropped. */
+.founder-emblem { object-fit: contain; background: var(--white); padding: 6px; }
+.founder-wrap:has(.founder-emblem) { grid-template-columns: 120px minmax(0, 46rem); gap: 2.5rem; align-items: start; }
+@media (max-width: 767px) { .founder-wrap:has(.founder-emblem) { grid-template-columns: 1fr; gap: 1.25rem; } }
 .founder-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; margin-bottom: .4rem; border: 2px solid var(--white); box-shadow: 0 4px 12px -4px rgba(36, 51, 31, .35); }
 
 /* Fees: one card that asks for fees on WhatsApp ("From …" once a starting fee is set). */

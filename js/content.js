@@ -3,7 +3,7 @@
  *
  * Every page reads this file. Anything left empty ('' or null) is simply not used:
  *   · fees.html asks for fees on WhatsApp, with "From …" only where a starting fee is set (prices are never made up);
- *   · an empty text below (platform, minimum age, curriculum, policies, founder photo) hides that line
+ *   · an empty text below (platform, minimum age, curriculum, policies) hides that line
  *     or question entirely: visitors never see a blank or a "TODO".
  *   · an empty Formspree endpoint hides the form on book.html (WhatsApp stays);
  *   · an empty social link keeps the link written in the HTML.
@@ -29,7 +29,7 @@ export const CONFIG = {
   whatsappFeesText: "Hi, could you share the fees for Grade __, Subject __, Format __?",
 
   links: {
-    instagram: '', // TODO: e.g. 'https://www.instagram.com/your-handle/'
+    instagram: 'https://www.instagram.com/tattva.gurukul/',
     youtube: '',   // TODO: The Frontiers channel URL, e.g. 'https://www.youtube.com/@your-channel'
     email: '',     // TODO: e.g. 'hello@your-domain.com'
   },
@@ -47,7 +47,7 @@ export const CONFIG = {
   // ---- Shown on the pages only once filled in. An empty value hides its line or question. ----
 
   // courses.html, "How classes work". Examples: 'Google Meet. We send the link before each class.' / 'From age 6 (Grade 1).'
-  platform: '', // TODO
+  platform: 'Zoom or Google Meet, whichever the family finds easier.',
   minAge: '',   // TODO
 
   // courses.html, one line under each subject ("How classes run"). The home page course cards repeat these lines
@@ -69,9 +69,6 @@ export const CONFIG = {
   // (otherwise "Live classes / interactive"). Keep it in line with the recordings answer above.
   recordingPolicy: '',
 
-  // A square photo of the founder, e.g. 'assets/img/founder.jpg' (at least 240×240). Shown round on about.html
-  // (120 px) and as a small avatar on the home page (56 px). Empty hides both.
-  founderPhoto: '',
 
   // Parent reviews on the home page. The section stays hidden while this list is empty.
   // Only real reviews, with the parent's permission. Example:
