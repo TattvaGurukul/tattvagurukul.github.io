@@ -22,6 +22,9 @@ export const ORG = `${site}/#organization`
 export const WEBSITE = `${site}/#website`
 export const FOUNDER = `${site}/#founder`
 const home = `${site}/`
+// References to nodes described on another page carry their type, name and URL, so each page validates alone.
+const orgRef = { '@type': 'EducationalOrganization', '@id': ORG, name: 'Tattva Gurukul', url: `${site}/` }
+const siteRef = { '@type': 'WebSite', '@id': WEBSITE, name: 'Tattva Gurukul', url: `${site}/` }
 
 const decode = (s) => String(s)
   .replace(/<[^>]+>/g, ' ')
@@ -40,7 +43,7 @@ const founder = {
   jobTitle: 'Founder',
   description: 'PhD researcher in Artificial Intelligence, with industry R&D experience and 2 years of teaching children.',
   url: `${site}/about.html`,
-  worksFor: { '@id': ORG },
+  worksFor: orgRef,
   knowsAbout: ['Mathematics', 'Computer programming', 'Artificial intelligence'],
 }
 
@@ -76,7 +79,7 @@ const website = {
   url: home,
   name: 'Tattva Gurukul',
   inLanguage: 'en',
-  publisher: { '@id': ORG },
+  publisher: orgRef,
 }
 
 // The page itself: type, name and description from its own <title> and meta description.
@@ -84,7 +87,7 @@ function webPage(html, file, type = 'WebPage', extra = {}) {
   const url = file === 'index.html' ? home : `${site}/${file}`
   const name = decode((html.match(/<title>([\s\S]*?)<\/title>/) || [, ''])[1])
   const description = decode((html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1])
-  return { '@type': type, '@id': `${url}#webpage`, url, name, description, inLanguage: 'en', isPartOf: { '@id': WEBSITE }, ...extra }
+  return { '@type': type, '@id': `${url}#webpage`, url, name, description, inLanguage: 'en', isPartOf: siteRef, ...extra }
 }
 
 function faqFrom(html) {
@@ -106,7 +109,7 @@ const crumbs = (name, file) => ({ ...breadcrumbLd([['Home', home], [name, `${sit
 function course(id, name, serviceType, description, url) {
   return {
     '@type': 'Service', '@id': `${site}/courses.html#${id}`, name, serviceType, description,
-    url, provider: { '@id': ORG }, areaServed,
+    url, provider: orgRef, areaServed,
     audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
   }
 }
@@ -114,11 +117,11 @@ function course(id, name, serviceType, description, url) {
 const PAGES = {
   'index.html': (html, f) => [
     organization, website, founder,
-    webPage(html, f, 'WebPage', { about: { '@id': ORG }, primaryImageOfPage: { '@type': 'ImageObject', url: `${site}/assets/img/og-image.jpg` } }),
+    webPage(html, f, 'WebPage', { about: orgRef, primaryImageOfPage: { '@type': 'ImageObject', url: `${site}/assets/img/og-image.jpg` } }),
     ...faqFrom(html),
   ],
   'about.html': (html, f) => [
-    webPage(html, f, 'AboutPage', { about: { '@id': ORG }, mainEntity: { '@id': ORG }, breadcrumb: { '@id': `${site}/${f}#breadcrumb` } }),
+    webPage(html, f, 'AboutPage', { about: orgRef, mainEntity: orgRef, breadcrumb: { '@id': `${site}/${f}#breadcrumb` } }),
     founder,
     crumbs('About', f),
   ],
@@ -135,7 +138,7 @@ const PAGES = {
     crumbs('Courses', f),
   ],
   'fees.html': (html, f) => [webPage(html, f, 'WebPage', { breadcrumb: { '@id': `${site}/${f}#breadcrumb` } }), ...faqFrom(html), crumbs('Fees', f)],
-  'book.html': (html, f) => [webPage(html, f, 'ContactPage', { about: { '@id': ORG }, breadcrumb: { '@id': `${site}/${f}#breadcrumb` } }), crumbs('Book a free demo', f)],
+  'book.html': (html, f) => [webPage(html, f, 'ContactPage', { about: orgRef, breadcrumb: { '@id': `${site}/${f}#breadcrumb` } }), crumbs('Book a free demo', f)],
   'privacy.html': (html, f) => [webPage(html, f, 'WebPage', { breadcrumb: { '@id': `${site}/${f}#breadcrumb` } }), crumbs('Privacy', f)],
 }
 
