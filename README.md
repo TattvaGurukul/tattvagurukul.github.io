@@ -6,7 +6,7 @@ the folder is the website.
 
 ```
 index.html  courses.html  about.html  story.html (redirects to about.html)  fees.html  book.html  privacy.html  404.html
-css/styles.css              the one stylesheet (colours and fonts at the top)
+css/styles.css              the one stylesheet (colours and fonts at the top); the build writes css/styles.min.css, which pages load
 js/content.js               ← your settings: WhatsApp, links, prices, Formspree, domain
 js/main.js                  menu, page swaps, WhatsApp links, fade-up, card tilt
 js/whatsapp.js              builds the WhatsApp links
@@ -18,6 +18,7 @@ tools/build.mjs             run before every commit: settings into pages, sitema
 tools/build-pages.mjs       the landing pages: content/pages/<slug>.md → <slug>/index.html (run by build.mjs)
 tools/build-learn.mjs       the guides: content/learn/<slug>.md → learn/<slug>/, plus learn/index.html and learn/feed.xml (see LEARN-HOWTO.md)
 tools/lib/site.mjs          shared header, footer, head and schema helpers for both builders
+tools/minify-css.mjs        css/styles.css (edit this) → css/styles.min.css (what pages load), run by build.mjs
 tools/build-ld.mjs          structured data (JSON-LD) for index, about, courses, fees, book, privacy (run by build.mjs)
 tools/lib/md.mjs            the small Markdown renderer it uses (format described at the top of the file)
 tools/check-keywords.mjs    checks each page's main keyword placement (see KEYWORDS.md)

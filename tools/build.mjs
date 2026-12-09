@@ -4,7 +4,8 @@
  *
  *   node tools/build.mjs
  *
- * 0. tools/build-pages.mjs: content/pages/*.md → the landing pages (<slug>/index.html).
+ * 0. tools/minify-css.mjs: css/styles.css (edit this) → css/styles.min.css (pages load this; bump ?v= after changes).
+ *    tools/build-pages.mjs: content/pages/*.md → the landing pages (<slug>/index.html).
  *    tools/build-learn.mjs: content/learn/*.md → the guides (learn/<slug>/), the hub (learn/) and learn/feed.xml.
  * 1. tools/apply-config.mjs: copies siteUrl, WhatsApp, links and settings from js/content.js into every page.
  *    tools/build-ld.mjs: the structured data (JSON-LD) of the hand-written pages (index, about, courses, ...).
@@ -22,7 +23,8 @@ import { execFileSync } from 'node:child_process'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const run = (cmd, args) => execFileSync(cmd, args, { cwd: root, encoding: 'utf8' }).trim()
 
-// 0. Landing pages from Markdown.
+// 0. The stylesheet pages load (css/styles.min.css, from css/styles.css), then landing pages and guides.
+process.stdout.write(run(process.execPath, ['--no-warnings', 'tools/minify-css.mjs']) + '\n')
 process.stdout.write(run(process.execPath, ['--no-warnings', 'tools/build-pages.mjs']) + '\n')
 process.stdout.write(run(process.execPath, ['--no-warnings', 'tools/build-learn.mjs']) + '\n')
 
