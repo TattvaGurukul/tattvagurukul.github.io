@@ -16,7 +16,7 @@
 export const CONFIG = {
   // TODO: your real domain, no trailing slash. Used in canonical/Open Graph tags, sitemap.xml and robots.txt
   // after you run `node tools/apply-config.mjs` (see README).
-  siteUrl: 'https://personalmanager-abhinav.github.io/tattva-gurukul',
+  siteUrl: 'https://tattvagurukul.github.io',
 
   // TODO: your WhatsApp number with country code, digits only (no +, spaces or dashes), e.g. '919876543210'.
   whatsappNumber: '919891202789',

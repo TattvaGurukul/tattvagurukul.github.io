@@ -97,7 +97,7 @@ for (const file of files) {
       const old = (text.match(/<meta name="tg-base" content="([^"]*)">/) || [])[1]
       if (old && old !== basePath) {
         text = text
-          .replace(/\s(href|src)="([^"]*)"/g, (m, attr, v) => (v.startsWith(old) ? ` ${attr}="${basePath}${v.slice(old.length)}"` : m))
+          .replace(/\s(href|src|srcset)="([^"]*)"/g, (m, attr, v) => (v.startsWith(old) ? ` ${attr}="${basePath}${v.slice(old.length)}"` : m))
           .replace(`<meta name="tg-base" content="${old}">`, `<meta name="tg-base" content="${basePath}">`)
       }
     }
