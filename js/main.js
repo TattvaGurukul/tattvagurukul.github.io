@@ -42,6 +42,10 @@ let currentKey = keyOf(location)
 const cache = new Map() // pathname+search -> Promise<{ doc, url }>
 
 function keyOf(url) { return url.pathname + url.search }
+// The header and footer keep their relative links, so they only work in the folder they were loaded in.
+// A page in another folder (/online-math-tutor/ vs /) therefore loads in full instead of swapping.
+const dirOf = (p) => p.slice(0, p.lastIndexOf('/') + 1)
+const loadedDir = dirOf(location.pathname)
 function samePage(a, b) { return normalPath(a.pathname) === normalPath(b.pathname) && a.search === b.search }
 // '/courses.html' and '/courses' (pretty URLs on Netlify) are the same page; so are '/' and '/index.html'.
 function normalPath(p) { return p.replace(/\.html$/, '').replace(/\/index$/, '/') }
@@ -55,6 +59,7 @@ function swapTarget(e) {
   const url = new URL(a.href, location.href)
   if (url.origin !== location.origin) return null // external, wa.me, mailto:, tel:
   if (!/(\.html|\/)$/.test(url.pathname)) return null // only pages, not files
+  if (dirOf(url.pathname) !== loadedDir) return null // another folder: full load
   if (samePage(url, location) && url.hash) return null // same-page # jump: native
   return { a, url }
 }
@@ -186,7 +191,7 @@ if ('fetch' in window && 'pushState' in history) {
     const a = e.target.closest?.('a[href]')
     if (!a) return
     const url = new URL(a.href, location.href)
-    if (url.origin === location.origin && /(\.html|\/)$/.test(url.pathname) && !samePage(url, location)) getPage(url).catch(() => {})
+    if (url.origin === location.origin && /(\.html|\/)$/.test(url.pathname) && dirOf(url.pathname) === loadedDir && !samePage(url, location)) getPage(url).catch(() => {})
   }
   document.addEventListener('pointerover', prefetch, { passive: true })
   document.addEventListener('focusin', prefetch)
@@ -201,6 +206,7 @@ if ('fetch' in window && 'pushState' in history) {
       else if (url.hash) document.getElementById(decodeURIComponent(url.hash.slice(1)))?.scrollIntoView()
       return
     }
+    if (dirOf(url.pathname) !== loadedDir) { location.reload(); return }
     const id = ++navId
     getPage(url).then(
       (p) => { if (id === navId) swapIn(p, url, { push: false, y: y ?? 0 }) },
