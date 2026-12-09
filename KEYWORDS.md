@@ -40,20 +40,24 @@ Intent: **C** commercial (comparing tutors), **T** transactional (ready to book)
 - `/online-tutoring-for-indian-families-abroad/` is one page for all countries, with no per-country or
   per-city clone pages.
 
-## 3. Guides in /learn/ (Phase 4)
+## 3. Guides in /learn/ (Phase 4, live)
 
-| Guide (working title) | Primary keyword | Cluster | Links to |
-|---|---|---|---|
-| 3 signs your child memorizes math but doesn't understand it | signs my child needs a math tutor | G / A | online-math-tutor |
-| Why Common Core math looks different (47 + 38 solved three ways) | why is common core math so different | G / A | online-math-tutor |
-| How to teach fractions at home (the roti method) | how to teach fractions at home | G / A | online-math-tutor, maths-tutor-uk |
-| Should my child learn coding? An honest answer by age | should my child learn coding | G / E | coding-classes-for-kids |
-| Scratch or Python first? A parent's guide by age | Scratch vs Python for kids | G / E | coding-classes-for-kids |
-| Your child uses ChatGPT for homework: the one check that matters | is ChatGPT okay for homework | G / F | ai-classes-for-kids |
-| What happens in a free demo class (and how to judge any tutor) | free demo class for online tutoring | G | book, online-math-tutor |
-| Mental math tricks kids love: squares ending in 5, the 10% trick | mental math tricks for kids | G / A | online-math-tutor |
-| Where does π come from? A 1-minute answer for curious kids | where does pi come from | G / A | online-math-tutor, ib-math-tutor |
-| How to choose an online tutor for your child (a parent checklist) | how to choose an online tutor | G | all landing pages, book |
+| URL | Guide | Primary keyword | Cluster | Links to |
+|---|---|---|---|---|
+| `/learn/memorizing-vs-understanding-math/` | 3 signs your child memorizes math but doesn't understand it | child memorizes math (signs my child needs a math tutor) | G / A | online-math-tutor, maths-tutor-uk, book |
+| `/learn/why-common-core-math-looks-different/` | Why Common Core math looks different (47 + 38 solved three ways) | why Common Core math looks different | G / A | online-math-tutor, maths-tutor-uk, ib-math-tutor, book |
+| `/learn/teach-fractions-at-home/` | How to teach fractions at home (the roti method) | how to teach fractions at home | G / A | online-math-tutor, maths-tutor-uk, book |
+| `/learn/should-my-child-learn-coding/` | Should my child learn coding? An honest answer by age | should my child learn coding | G / E | coding-classes-for-kids, ai-classes-for-kids, book |
+| `/learn/scratch-vs-python-for-kids/` | Scratch or Python first? A parent's guide by age | Scratch vs Python for kids | G / E | coding-classes-for-kids, book |
+| `/learn/chatgpt-for-homework/` | Your child uses ChatGPT for homework: the one check that matters | ChatGPT for homework | G / F | ai-classes-for-kids, book |
+| `/learn/free-demo-class/` | What happens in a free demo class (and how to judge any tutor) | free demo class | G | book, fees |
+| `/learn/mental-math-tricks-for-kids/` | Mental math tricks kids love (and why they work) | mental math tricks for kids | G / A | online-math-tutor, book |
+| `/learn/where-does-pi-come-from/` | Where does π come from? A story for curious kids (and parents) | where does pi come from | G / A | online-math-tutor, ib-math-tutor, book |
+| `/learn/choose-an-online-tutor/` | How to choose an online tutor: a parent's checklist | how to choose an online tutor | G | all landing pages, fees, book |
+
+The hub `/learn/` targets "guides for parents: math, coding and AI". Every guide also links to two or three
+other guides. `tools/check-keywords.mjs` checks each guide's keyword in the title, H1, first 100 words, an H2,
+the description and the URL. ("π" is the topic of its guide, so its density warning is expected.)
 
 ## 4. Not used until Abhinav confirms the service
 

@@ -27,6 +27,17 @@ export const KEYWORDS = {
   'coding-classes-for-kids/index.html': { kw: ['coding classes for kids'], url: 'coding-classes-for-kids' },
   'ai-classes-for-kids/index.html': { kw: ['ai classes for kids'], url: 'ai-classes-for-kids' },
   'online-tutoring-for-indian-families-abroad/index.html': { kw: ['online tutoring for indian families abroad', 'indian families abroad'], url: 'online-tutoring-for-indian-families-abroad' },
+  // Guides in /learn/ (h2 lists a shorter form where a full phrase in a heading would read badly)
+  'learn/memorizing-vs-understanding-math/index.html': { kw: ['memorizes math', 'memorizing math', 'memorize math'], h2: ['memoriz'], url: 'learn/memorizing-vs-understanding-math' },
+  'learn/why-common-core-math-looks-different/index.html': { kw: ['common core math'], h2: ['common core'], url: 'learn/why-common-core-math-looks-different' },
+  'learn/teach-fractions-at-home/index.html': { kw: ['teach fractions', 'teaching fractions'], h2: ['fractions'], url: 'learn/teach-fractions-at-home' },
+  'learn/should-my-child-learn-coding/index.html': { kw: ['learn coding', 'learning coding', 'learn to code'], h2: ['coding'], url: 'learn/should-my-child-learn-coding' },
+  'learn/scratch-vs-python-for-kids/index.html': { kw: ['scratch vs python', 'scratch or python', 'scratch and python'], h2: ['python'], url: 'learn/scratch-vs-python-for-kids' },
+  'learn/chatgpt-for-homework/index.html': { kw: ['chatgpt'], h2: ['ai'], url: 'learn/chatgpt-for-homework' },
+  'learn/free-demo-class/index.html': { kw: ['demo class'], h2: ['demo'], url: 'learn/free-demo-class' },
+  'learn/mental-math-tricks-for-kids/index.html': { kw: ['mental math'], url: 'learn/mental-math-tricks-for-kids' },
+  'learn/where-does-pi-come-from/index.html': { kw: ['π', 'pi '], url: 'learn/where-does-pi-come-from' },
+  'learn/choose-an-online-tutor/index.html': { kw: ['choose an online tutor', 'choosing an online tutor'], h2: ['tutor'], url: 'learn/choose-an-online-tutor' },
 }
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&rsquo;|’/g, "'").replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"')

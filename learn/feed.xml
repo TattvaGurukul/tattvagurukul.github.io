@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Tattva Gurukul: guides for parents</title>
+  <link>https://tattvagurukul.github.io/learn/</link>
+  <atom:link href="https://tattvagurukul.github.io/learn/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Practical guides for parents on math, coding and AI for kids.</description>
+  <language>en</language>
+  <lastBuildDate>Wed, 09 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <item>
+    <title>3 signs your child memorizes math but doesn't understand it</title>
+    <link>https://tattvagurukul.github.io/learn/memorizing-vs-understanding-math/</link>
+    <guid isPermaLink="true">https://tattvagurukul.github.io/learn/memorizing-vs-understanding-math/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Math</category>
+    <description>Three signs your child is memorizing math steps without understanding them, a 10-minute check you can do at home, and how to build real understanding.</description>
+  </item>
+  <item>
+    <title>Why Common Core math looks different (47 + 38 solved three ways)</title>
+    <link>https://tattvagurukul.github.io/learn/why-common-core-math-looks-different/</link>
+    <guid isPermaLink="true">https://tattvagurukul.github.io/learn/why-common-core-math-looks-different/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Math</category>
+    <description>Why your child's Common Core math homework looks so different, with 47 + 38 solved three ways, what each method teaches, and how to help without confusion.</description>
+  </item>
+  <item>
+    <title>How to teach fractions at home (the roti method)</title>
+    <link>https://tattvagurukul.github.io/learn/teach-fractions-at-home/</link>
+    <guid isPermaLink="true">https://tattvagurukul.github.io/learn/teach-fractions-at-home/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Math</category>
+    <description>A simple, hands-on way to teach fractions at home with a roti, a paper circle or a pizza: equal parts, comparing, equivalent fractions and adding, step by step.</description>
+  </item>
+  <item>
+    <title>Should my child learn coding? An honest answer by age</title>
+    <link>https://tattvagurukul.github.io/learn/should-my-child-learn-coding/</link>
+    <guid isPermaLink="true">https://tattvagurukul.github.io/learn/should-my-child-learn-coding/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Coding</category>
+    <description>Should your child learn coding? An honest answer by age, from 6 to 16: what coding really teaches, when to start, signs of readiness, and how to try it free.</description>
+  </item>
+  <item>
+    <title>Scratch or Python first? A parent's guide by age</title>
+    <link>https://tattvagurukul.github.io/learn/scratch-vs-python-for-kids/</link>
+    <guid isPermaLink="true">https://tattvagurukul.github.io/learn/scratch-vs-python-for-kids/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Coding</category>
+    <description>Scratch or Python first? A parent's guide by age, with the same program in both, signs your child is ready to move on, and tips for an easy switch.</description>
+  </item>
+  <item>
+    <title>Your child uses ChatGPT for homework: the one check that matters</title>
+    <link>https://tattvagurukul.github.io/learn/chatgpt-for-homework/</link>
+    <guid isPermaLink="true">https://tattvagurukul.github.io/learn/chatgpt-for-homework/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+    <category>AI</category>
+    <description>Your child uses ChatGPT for homework? One simple check tells you if it helps or harms, plus prompts that build learning and easy family rules.</description>
+  </item>
+  <item>
+    <title>What happens in a free demo class (and how to judge any tutor)</title>
+    <link>https://tattvagurukul.github.io/learn/free-demo-class/</link>
+    <guid isPermaLink="true">https://tattvagurukul.github.io/learn/free-demo-class/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+    <category>For parents</category>
+    <description>What happens in a free online demo class, how to prepare your child, the questions to ask, and how to judge any tutor from one class: green flags and red flags.</description>
+  </item>
+  <item>
+    <title>Mental math tricks kids love (and why they work)</title>
+    <link>https://tattvagurukul.github.io/learn/mental-math-tricks-for-kids/</link>
+    <guid isPermaLink="true">https://tattvagurukul.github.io/learn/mental-math-tricks-for-kids/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Math</category>
+    <description>Mental math tricks kids love, from making a ten to squaring numbers ending in 5 and the 10% trick, each with the reason it works, so your child understands it.</description>
+  </item>
+  <item>
+    <title>Where does π come from? A story for curious kids (and parents)</title>
+    <link>https://tattvagurukul.github.io/learn/where-does-pi-come-from/</link>
+    <guid isPermaLink="true">https://tattvagurukul.github.io/learn/where-does-pi-come-from/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Math</category>
+    <description>Where does pi come from? A friendly explanation for kids and parents, with a string-and-plate activity, 4,000 years of history and why 22/7 works.</description>
+  </item>
+  <item>
+    <title>How to choose an online tutor: a parent's checklist</title>
+    <link>https://tattvagurukul.github.io/learn/choose-an-online-tutor/</link>
+    <guid isPermaLink="true">https://tattvagurukul.github.io/learn/choose-an-online-tutor/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+    <category>For parents</category>
+    <description>How to choose an online tutor for your child: a practical checklist covering teaching, syllabus, time zones, safety, progress updates, fees and the free demo.</description>
+  </item>
+</channel>
+</rss>
