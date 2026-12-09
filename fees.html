@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/jakarta-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261207-2">
+<link rel="stylesheet" href="css/styles.css?v=20261209-1">
 <script>document.documentElement.classList.add('js')</script>
 <script type="module" src="js/main.js"></script>
 </head>
@@ -69,9 +69,12 @@
       <fieldset class="currency t-tabs" data-currency hidden>
         <legend class="visually-hidden">Show fees in</legend>
         <span class="t-tabs-pill" aria-hidden="true"></span>
-        <label><input type="radio" name="currency" value="INR"><span>INR ₹</span></label>
-        <label><input type="radio" name="currency" value="USD"><span>USD $</span></label>
-        <label><input type="radio" name="currency" value="CAD"><span>CAD $</span></label>
+        <label><input type="radio" name="currency" value="INR"><span>INR<span class="cur-sign"> ₹</span></span></label>
+        <label><input type="radio" name="currency" value="USD"><span>USD<span class="cur-sign"> $</span></span></label>
+        <label><input type="radio" name="currency" value="CAD"><span>CAD<span class="cur-sign"> $</span></span></label>
+        <label><input type="radio" name="currency" value="GBP"><span>GBP<span class="cur-sign"> £</span></span></label>
+        <label><input type="radio" name="currency" value="AED"><span>AED</span></label>
+        <label><input type="radio" name="currency" value="AUD"><span>AUD<span class="cur-sign"> $</span></span></label>
       </fieldset>
       </div>
       <p class="format-caption" data-format-caption aria-live="polite">One-on-one: personal attention, fully at your child's pace. Small group: up to 4 kids of a similar grade and level, more interactive, with a lower fee per child.</p>

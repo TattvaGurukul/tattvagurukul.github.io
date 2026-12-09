@@ -1,12 +1,15 @@
-// fees.html: class format switch (One-on-one | Small group) and INR / USD / CAD switch.
+// fees.html: class format switch (One-on-one | Small group) and INR / USD / CAD / GBP / AED / AUD switch.
 // One card asks for fees on WhatsApp; it shows "From ₹… / class" when content.js has prices[format].from[currency].
 // The currency switch shows only while the chosen format has such a fee.
 // Motion from transitions.dev: Tabs sliding (the switches), Number pop-in (the "From" fee). The FAQ accordion is in ../accordion.js.
 import { CONFIG } from '../content.js'
 import { waHref, hasNumber } from '../whatsapp.js'
 
-const CURRENCIES = ['INR', 'USD', 'CAD']
-const LOCALE = { INR: 'en-IN', USD: 'en-US', CAD: 'en-CA' }
+const CURRENCIES = ['INR', 'USD', 'CAD', 'GBP', 'AED', 'AUD']
+const LOCALE = { INR: 'en-IN', USD: 'en-US', CAD: 'en-CA', GBP: 'en-GB', AED: 'en-AE', AUD: 'en-AU' }
+// The sign before the number. Currencies whose sign is shared (or absent) also show their code after it.
+const SIGN = { INR: '₹', GBP: '£', USD: '$', CAD: '$', AUD: '$', AED: '' }
+const SHOW_CODE = { USD: true, CAD: true, AUD: true, AED: true }
 const FORMATS = ['oneOnOne', 'group']
 const FORMAT_NAMES = { oneOnOne: 'One-on-one', group: 'Small group' }
 const STORE = 'tg-currency'
@@ -29,10 +32,10 @@ const el = (tag, cls, text) => {
   return e
 }
 
-/** "₹2,000" + "" or "$30" + " USD": the number part pops in, the currency code just changes. */
+/** "₹2,000" + "", "£25" + "", "$30" + " USD" or "110" + " AED": the number part pops in, the currency code just changes. */
 function parts(amount, currency) {
   const n = new Intl.NumberFormat(LOCALE[currency], { maximumFractionDigits: 0 }).format(amount)
-  return currency === 'INR' ? { num: `₹${n}`, code: '' } : { num: `$${n}`, code: ` ${currency}` }
+  return { num: `${SIGN[currency] ?? ''}${n}`, code: SHOW_CODE[currency] ? ` ${currency}` : '' }
 }
 
 /**

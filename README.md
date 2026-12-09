@@ -78,7 +78,7 @@ defaultFormat: 'oneOnOne',
 ```
 
 (Those numbers are only an example of the format.) Anything left `null` shows no "From" line. The
-format switch (One-on-one | Small group) always shows; the INR / USD / CAD switch appears once the chosen
+format switch (One-on-one | Small group) always shows; the currency switch appears once the chosen
 format has a fee in some currency.
 
 ### Booking form (optional)
@@ -140,7 +140,7 @@ A few free transitions from [transitions.dev](https://transitions.dev) by Jakub 
 | Where | Transition | Code |
 |---|---|---|
 | Fees: the FAQ | **Accordion**: the answer grows open, the chevron flips. Still a native `<details>`, so it works without JS and with the keyboard. | `fees.js`, `.t-acc` |
-| Fees: INR / USD / CAD switch | **Tabs sliding**: the dark pill slides to the chosen currency | `fees.js`, `.t-tabs-pill` |
+| Fees: INR / USD / CAD / GBP / AED / AUD switch | **Tabs sliding**: the dark pill slides to the chosen currency | `fees.js`, `.t-tabs-pill` |
 | Fees: prices | **Number pop-in**: changed digits pop in; a switch to or from "Ask for fees" just cross-fades | `fees.js`, `.t-digit-*` |
 | Home: the hero heading | **Texts reveal**: rises in once, on the first load only (not after page swaps) | `.t-stagger-intro` in CSS |
 | "Read our story", "Explore …", "See all courses", "Ask about … on WhatsApp" | **Learn more hover**: the chevron slides and opens | `.t-learn`, CSS only |

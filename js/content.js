@@ -38,11 +38,11 @@ export const CONFIG = {
   // "From ₹… / class". oneOnOne: one-on-one classes. group: small groups of up to 4 (the fee per child).
   // Leave null and the fees card simply asks parents to get their fees on WhatsApp (prices are never made up).
   prices: {
-    oneOnOne: { from: { INR: null, USD: null, CAD: null } },
-    group:    { from: { INR: null, USD: null, CAD: null } },
+    oneOnOne: { from: { INR: null, USD: null, CAD: null, GBP: null, AED: null, AUD: null } },
+    group:    { from: { INR: null, USD: null, CAD: null, GBP: null, AED: null, AUD: null } },
   },
   defaultFormat: 'oneOnOne', // 'oneOnOne' or 'group'
-  defaultCurrency: 'INR', // 'INR', 'USD' or 'CAD'
+  defaultCurrency: 'INR', // 'INR', 'USD', 'CAD', 'GBP', 'AED' or 'AUD'
 
   // ---- Shown on the pages only once filled in. An empty value hides its line or question. ----
 
@@ -50,12 +50,12 @@ export const CONFIG = {
   platform: '', // TODO
   minAge: '',   // TODO
 
-  // courses.html, one line under each subject. Suggested, once you have checked it for that subject:
-  //   'Aligned with CBSE / ICSE / state boards, Common Core and Canadian provincial curricula.'
+  // courses.html, one line under each subject ("How classes run"). The home page course cards repeat these lines
+  // in index.html: change both together.
   curriculum: {
-    maths: '',  // TODO
-    coding: '', // TODO
-    ai: '',     // TODO
+    maths: 'Aligned to US Common Core, UK National Curriculum and IB.',
+    coding: "Project-based, at your child's level.",
+    ai: "Project-based, at your child's level.",
   },
 
   // fees.html, "Policies for parents". Each question shows once its answer is written; the group shows once any is.

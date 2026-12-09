@@ -796,6 +796,11 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 /* Fees switches: never break a label onto two lines. */
 .switches .currency label > span { white-space: nowrap; }
 @media (max-width: 479px) { .switches .currency label > span { padding-left: .9rem; padding-right: .9rem; } .switches .currency small { display: none; } }
+/* Phones: six currencies fit on one line as codes only (INR, USD …), without their signs. */
+@media (max-width: 479px) {
+  .switches .currency[data-currency] .cur-sign { display: none; }
+  .switches .currency[data-currency] label > span { padding-left: .55rem; padding-right: .55rem; font-size: .9rem; }
+}
 
 /* ---------- Group 4: design ---------- */
 /* Floating WhatsApp: with JS it waits until the hero (and the stats band) has scrolled away. */
