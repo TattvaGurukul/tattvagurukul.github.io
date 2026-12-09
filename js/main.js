@@ -86,8 +86,11 @@ function saveScroll() {
 
 function updateNav() {
   document.querySelectorAll('.site-nav a').forEach((a) => {
-    const here = normalPath(new URL(a.href, location.href).pathname) === normalPath(location.pathname)
-    if (here) a.setAttribute('aria-current', 'page')
+    const link = normalPath(new URL(a.href, location.href).pathname), now = normalPath(location.pathname)
+    // A folder link (like /learn/) also marks the pages inside it, as their section.
+    const inside = link.length > 1 && link.endsWith('/') && now.startsWith(link)
+    if (link === now) a.setAttribute('aria-current', 'page')
+    else if (inside) a.setAttribute('aria-current', 'true')
     else a.removeAttribute('aria-current')
   })
 }

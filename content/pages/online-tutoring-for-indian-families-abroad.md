@@ -55,6 +55,9 @@ Live on Zoom or Google Meet, whichever your family finds easier. Your child gets
 
 ### Values alongside skills
 Good habits, respect and curiosity about the world are part of every class, the way they were in the gurukul.
+
+### English, with Hindi if it helps
+Classes are in English, with Hindi explanations available if your child prefers. Some children understand a new idea faster when it is first explained in the language they hear at home.
 :::
 
 ### Families in the United States
@@ -231,9 +234,9 @@ Whoever you choose, these questions help you judge any online tutor from a dista
 5. **Keep curiosity alive.** Talk about the news, nature and how things work, in whatever language your family speaks at home.
 6. **Stay in touch with progress.** Our weekly WhatsApp update is there to start conversations, so reply with questions any time.
 
-## Who teaches {#who-teaches}
+## Our founder and teaching method {#who-teaches}
 
-Tattva Gurukul was founded by Abhinav, a PhD researcher in Artificial Intelligence with industry R&D experience and 2 years of teaching children. The school brings together two things that matter to many Indian families: the gurukul tradition of personal guidance and good values, and the skills children need in a world shaped by AI. Read more [about Tattva Gurukul and our founder](~/about.html).
+Tattva Gurukul was founded by Abhinav, a PhD researcher in Artificial Intelligence with industry R&D experience and 2 years of teaching children. Classes follow our founder's teaching method, and every lesson is planned around your child. The school brings together two things that matter to many Indian families: the gurukul tradition of personal guidance and good values, and the skills children need in a world shaped by AI. Read more [about Tattva Gurukul and our founder](~/about.html).
 
 ## Questions Indian families abroad ask {#faq}
 
@@ -252,6 +255,9 @@ Often both: ahead in some topics and behind in others. In the free demo we find 
 
 ### Which subjects do you teach?
 Math for Grades 1–10, Coding for Grades 3–10, and AI for Grades 5–10. See [all courses](~/courses.html).
+
+### Which language are classes in?
+Classes are in English, with Hindi explanations available if your child prefers.
 
 ### Is it one-on-one?
 It can be. You can choose one-on-one, or a small group of up to 4 children of a similar grade and level.

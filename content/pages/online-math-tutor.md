@@ -242,9 +242,9 @@ You do not need to be good at math to help your child with it. These small habit
 5. **Let mistakes be normal.** Say "interesting, let's see where it changed" instead of "that's wrong".
 6. **Avoid "I was bad at math too".** Children copy what we believe about ourselves.
 
-## Who teaches {#who-teaches}
+## Our founder and teaching method {#who-teaches}
 
-Tattva Gurukul was founded by Abhinav, a PhD researcher in Artificial Intelligence with industry R&D experience and 2 years of teaching children. AI research is built on math, so our classes treat math the way it is used in the real world: as a way of thinking, not a list of rules. Read more [about Tattva Gurukul and our founder](~/about.html), or see all our [math, coding and AI courses](~/courses.html).
+Tattva Gurukul was founded by Abhinav, a PhD researcher in Artificial Intelligence with industry R&D experience and 2 years of teaching children. Classes follow our founder's teaching method, and every lesson is planned around your child. AI research is built on math, so our classes treat math the way it is used in the real world: as a way of thinking, not a list of rules. Read more [about Tattva Gurukul and our founder](~/about.html), or see all our [math, coding and AI courses](~/courses.html).
 
 ## Questions parents ask {#faq}
 

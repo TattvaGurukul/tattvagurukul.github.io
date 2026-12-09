@@ -62,7 +62,7 @@ Every course is project-based and pitched at your child's level. A Grade 5 child
 - Training a simple model to recognize things
 - Sorting and predicting with real data
 - Testing a model and finding where it fails
-- Kid-friendly AI tools, chosen for your child's age
+- Kid-friendly tools such as Teachable Machine and Machine Learning for Kids (with Scratch)
 
 ### Using AI to learn
 - Asking good questions
@@ -83,7 +83,7 @@ Every course is project-based and pitched at your child's level. A Grade 5 child
 - Making good choices without a rule for everything
 :::
 
-Children who know some coding can take projects further, for example by writing a few lines of Python to explore data. Children who don't still build, test and explain AI projects with kid-friendly AI tools. Our [coding classes for kids](~/coding-classes-for-kids/) are a good companion if your child wants to grow both skills.
+Children who know some coding can take projects further, for example by writing a few lines of Python to explore data. Children who don't still build, test and explain AI projects with kid-friendly tools such as Teachable Machine and Machine Learning for Kids. Our [coding classes for kids](~/coding-classes-for-kids/) are a good companion if your child wants to grow both skills.
 
 ## Three worked examples: how AI really works {#worked-examples}
 
@@ -230,9 +230,9 @@ AI raises big questions about fairness, honesty and the future. A small group of
 5. **Talk about privacy.** What is okay to type into an app, and what is not?
 6. **Stay curious yourself.** You do not need to be an expert; asking questions together is enough.
 
-## Who teaches {#who-teaches}
+## Our founder and teaching method {#who-teaches}
 
-Tattva Gurukul was founded by Abhinav, a PhD researcher in Artificial Intelligence with industry R&D experience and 2 years of teaching children. Our AI classes come from real research experience: what AI can do, what it cannot, and how to think clearly about both. Read more [about Tattva Gurukul and our founder](~/about.html), or see all our [math, coding and AI courses](~/courses.html).
+Tattva Gurukul was founded by Abhinav, a PhD researcher in Artificial Intelligence with industry R&D experience and 2 years of teaching children. Classes follow our founder's teaching method, and every lesson is planned around your child. Our AI classes come from real research experience: what AI can do, what it cannot, and how to think clearly about both. Read more [about Tattva Gurukul and our founder](~/about.html), or see all our [math, coding and AI courses](~/courses.html).
 
 ## Questions parents ask about AI classes {#faq}
 
@@ -245,6 +245,9 @@ No. Some coding helps, but it is not needed to start. Children who know some Pyt
 
 ### What will my child actually do in class?
 A short explanation, then hands-on work: training and testing simple models, exploring data, trying AI tools, finding where they go wrong, and discussing why.
+
+### Which AI tools do you use?
+Kid-friendly tools such as Teachable Machine, where children train a model on their own pictures or sounds in the browser, and Machine Learning for Kids, which connects models children train to their own Scratch projects.
 
 ### Will you teach my child to use ChatGPT for homework?
 We teach children to use AI to learn, not to avoid learning: asking for explanations and practice, checking answers, and following their school's rules. We choose tools that suit your child's age.

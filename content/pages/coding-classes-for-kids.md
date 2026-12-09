@@ -265,9 +265,9 @@ Every week you get a short update on WhatsApp: what your child built, what to pr
 5. **Encourage small changes.** "What if the character moved faster?" is how ideas grow.
 6. **Do not rescue too quickly.** Let your child stay stuck for a few minutes; that is where learning happens.
 
-## Who teaches {#who-teaches}
+## Our founder and teaching method {#who-teaches}
 
-Tattva Gurukul was founded by Abhinav, a PhD researcher in Artificial Intelligence with industry R&D experience and 2 years of teaching children. Coding is a daily tool in AI research, and our classes teach it the way it is used in real work: plan, build, test, fix and explain. Read more [about Tattva Gurukul](~/about.html). When your child is ready, our [AI classes for kids](~/ai-classes-for-kids/) build on what they learn here.
+Tattva Gurukul was founded by Abhinav, a PhD researcher in Artificial Intelligence with industry R&D experience and 2 years of teaching children. Classes follow our founder's teaching method, and every lesson is planned around your child. Coding is a daily tool in AI research, and our classes teach it the way it is used in real work: plan, build, test, fix and explain. Read more [about Tattva Gurukul](~/about.html). When your child is ready, our [AI classes for kids](~/ai-classes-for-kids/) build on what they learn here.
 
 ## Questions parents ask about coding classes {#faq}
 

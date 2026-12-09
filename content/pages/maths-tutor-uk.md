@@ -237,9 +237,9 @@ You do not need to be confident at maths yourself to help. These habits make a r
 5. **Treat mistakes as normal.** "Let's find where it changed" works better than "that's wrong".
 6. **Avoid "I was never good at maths".** Children copy what we believe about ourselves.
 
-## Who teaches {#who-teaches}
+## Our founder and teaching method {#who-teaches}
 
-Tattva Gurukul was founded by Abhinav, a PhD researcher in Artificial Intelligence with industry R&D experience and 2 years of teaching children. AI research is built on maths, so our lessons treat maths as a way of thinking, not a list of rules. Read more [about Tattva Gurukul](~/about.html), or see all our [courses in maths, coding and AI](~/courses.html).
+Tattva Gurukul was founded by Abhinav, a PhD researcher in Artificial Intelligence with industry R&D experience and 2 years of teaching children. Classes follow our founder's teaching method, and every lesson is planned around your child. AI research is built on maths, so our lessons treat maths as a way of thinking, not a list of rules. Read more [about Tattva Gurukul](~/about.html), or see all our [courses in maths, coding and AI](~/courses.html).
 
 ## Questions UK parents ask {#faq}
 

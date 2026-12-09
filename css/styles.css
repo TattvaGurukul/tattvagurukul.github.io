@@ -167,7 +167,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
 .site-nav a:not(.btn) { display: inline-block; padding: .5rem 0; color: var(--forest); text-decoration: none; font-weight: 500; transition: color .15s ease; }
 .site-nav a:not(.btn):hover { color: var(--sage-800); text-decoration: none; }
-.site-nav a:not(.btn)[aria-current="page"], .site-nav a:not(.btn)[aria-current="page"]:hover { color: var(--accent-hover); font-weight: 600; text-decoration: none; }
+.site-nav a:not(.btn):is([aria-current="page"], [aria-current="true"]), .site-nav a:not(.btn):is([aria-current="page"], [aria-current="true"]):hover { color: var(--accent-hover); font-weight: 600; text-decoration: none; }
 
 .nav-toggle { display: none; }
 
@@ -505,6 +505,22 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .compare tbody th { font-weight: 600; }
 .compare tbody tr:last-child > * { border-bottom: 0; }
 .subject-more { margin: 1rem 0 0; font-size: .975rem; }
+/* Guides (learn/) */
+.card-kicker { margin: 0 0 .4rem; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sage-700); }
+.band-link .card-kicker { flex: none; margin-bottom: .4rem; }
+.byline { display: flex; align-items: center; gap: .9rem; margin-top: 1.5rem; }
+.byline-mark { width: 48px; height: 48px; border-radius: 50%; background: var(--white); padding: 4px; border: 1px solid var(--sage-200); object-fit: contain; }
+.byline p { margin: 0; display: grid; gap: .15rem; }
+.byline-name { font-weight: 500; }
+.byline-name a { color: var(--sage-800); }
+.byline-meta { font-size: .9rem; color: var(--sage-700); }
+.article-body { padding-top: clamp(1rem, 3vw, 2rem); }
+.article-body .longform > h2 { margin-top: 2.75rem; }
+.article-body .longform > h2:first-child { margin-top: 0; }
+.sources { font-size: .95rem; }
+.sources a { color: var(--sage-800); overflow-wrap: anywhere; }
+.feed-link { margin: 1rem 0 0; font-size: .95rem; }
+.feed-link a { color: var(--sage-800); }
 .subject-more a { color: var(--sage-800); }
 
 /* ---------- Footer ---------- */
@@ -933,6 +949,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 
 /* Class details: four cards in one row once two are hidden. */
 @media (min-width: 1024px) { .details-grid[data-count-visible="4"] { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 600px) { .details-grid[data-count-visible="7"] > div:last-child { grid-column: 1 / -1; } }
 
 /* Founder note (about): several paragraphs. */
 .founder-note blockquote p + p { margin-top: 1rem; }

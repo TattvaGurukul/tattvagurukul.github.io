@@ -237,9 +237,9 @@ Investigations work well in a small group, because children learn a lot from hea
 5. **Praise good questions,** not only right answers.
 6. **Let your child teach you.** Explaining a topic to a parent is excellent Criterion C practice.
 
-## Who teaches {#who-teaches}
+## Our founder and teaching method {#who-teaches}
 
-Tattva Gurukul was founded by Abhinav, a PhD researcher in Artificial Intelligence with industry R&D experience and 2 years of teaching children. Research means asking good questions, testing ideas and explaining results clearly, which is exactly what IB math asks of students. Read more [about Tattva Gurukul](~/about.html), or see all our [courses](~/courses.html).
+Tattva Gurukul was founded by Abhinav, a PhD researcher in Artificial Intelligence with industry R&D experience and 2 years of teaching children. Classes follow our founder's teaching method, and every lesson is planned around your child. Research means asking good questions, testing ideas and explaining results clearly, which is exactly what IB math asks of students. Read more [about Tattva Gurukul](~/about.html), or see all our [courses](~/courses.html).
 
 ## Questions IB parents ask {#faq}
 
