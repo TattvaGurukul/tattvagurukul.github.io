@@ -73,7 +73,7 @@ for (const g of guides) {
         inLanguage: 'en',
         articleSection: d.category,
         wordCount: words(g.html),
-        author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, description: AUTHOR.note, url: `${site}/about.html` },
+        author: { '@type': 'Person', '@id': `${site}/#founder`, name: AUTHOR.name, jobTitle: AUTHOR.role, description: AUTHOR.note, url: `${site}/about.html` },
         publisher: { '@type': 'EducationalOrganization', '@id': `${site}/#organization`, name: 'Tattva Gurukul', url: `${site}/`, logo: { '@type': 'ImageObject', url: `${site}/assets/brand/logo-main.png` } },
       },
       ...faqLd(g.faqs),

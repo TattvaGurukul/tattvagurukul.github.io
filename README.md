@@ -18,6 +18,7 @@ tools/build.mjs             run before every commit: settings into pages, sitema
 tools/build-pages.mjs       the landing pages: content/pages/<slug>.md → <slug>/index.html (run by build.mjs)
 tools/build-learn.mjs       the guides: content/learn/<slug>.md → learn/<slug>/, plus learn/index.html and learn/feed.xml (see LEARN-HOWTO.md)
 tools/lib/site.mjs          shared header, footer, head and schema helpers for both builders
+tools/build-ld.mjs          structured data (JSON-LD) for index, about, courses, fees, book, privacy (run by build.mjs)
 tools/lib/md.mjs            the small Markdown renderer it uses (format described at the top of the file)
 tools/check-keywords.mjs    checks each page's main keyword placement (see KEYWORDS.md)
 content/pages/*.md          the six landing pages: edit these, never the generated <slug>/index.html

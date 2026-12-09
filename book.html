@@ -31,10 +31,42 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tattvagurukul.github.io/" },
-    { "@type": "ListItem", "position": 2, "name": "Book a free demo", "item": "https://tattvagurukul.github.io/book.html" }
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "https://tattvagurukul.github.io/book.html#webpage",
+      "url": "https://tattvagurukul.github.io/book.html",
+      "name": "Book a Free Online Demo Class for Kids | Tattva Gurukul",
+      "description": "Book a free online demo class in math, coding or AI for your child in Grades 1–10: 45–60 minutes, live on Zoom or Google Meet, at a time in your time zone.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://tattvagurukul.github.io/#website"
+      },
+      "about": {
+        "@id": "https://tattvagurukul.github.io/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://tattvagurukul.github.io/book.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tattvagurukul.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Book a free demo",
+          "item": "https://tattvagurukul.github.io/book.html"
+        }
+      ],
+      "@id": "https://tattvagurukul.github.io/book.html#breadcrumb"
+    }
   ]
 }
 </script>

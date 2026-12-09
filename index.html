@@ -31,32 +31,201 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  "name": "Tattva Gurukul",
-  "url": "https://tattvagurukul.github.io/",
-  "logo": "https://tattvagurukul.github.io/assets/brand/logo-main.png",
-  "image": "https://tattvagurukul.github.io/assets/img/og-image.jpg",
-  "description": "Live online math, coding and AI classes for kids in Grades 1–10, one-on-one or in groups of up to 4. Aligned to US Common Core, UK and IB. Free demo class.",
-  "sameAs": [
-    "https://www.instagram.com/tattva.gurukul/"
-  ],
-  "areaServed": [
-    "US",
-    "GB",
-    "CA",
-    "AE",
-    "AU",
-    "IN"
-  ],
-  "founder": {
-    "@type": "Person",
-    "name": "Abhinav",
-    "jobTitle": "Founder"
-  },
-  "knowsAbout": [
-    "Mathematics",
-    "Computer programming",
-    "Artificial intelligence"
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://tattvagurukul.github.io/#organization",
+      "name": "Tattva Gurukul",
+      "url": "https://tattvagurukul.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://tattvagurukul.github.io/assets/brand/logo-main.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://tattvagurukul.github.io/assets/img/og-image.jpg",
+      "description": "Live online math, coding and AI classes for kids in Grades 1–10, one-on-one or in small groups of up to 4. Aligned to US Common Core, the UK National Curriculum and IB. Free demo class.",
+      "sameAs": [
+        "https://www.instagram.com/tattva.gurukul/"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+91-98912-02789",
+          "url": "https://wa.me/919891202789",
+          "availableLanguage": [
+            "English",
+            "Hindi"
+          ],
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "United States"
+            },
+            {
+              "@type": "Country",
+              "name": "United Kingdom"
+            },
+            {
+              "@type": "Country",
+              "name": "Canada"
+            },
+            {
+              "@type": "Country",
+              "name": "United Arab Emirates"
+            },
+            {
+              "@type": "Country",
+              "name": "Australia"
+            },
+            {
+              "@type": "Country",
+              "name": "India"
+            }
+          ]
+        }
+      ],
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Country",
+          "name": "Canada"
+        },
+        {
+          "@type": "Country",
+          "name": "United Arab Emirates"
+        },
+        {
+          "@type": "Country",
+          "name": "Australia"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
+      "founder": {
+        "@id": "https://tattvagurukul.github.io/#founder"
+      },
+      "knowsAbout": [
+        "Mathematics",
+        "Computer programming",
+        "Artificial intelligence"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tattvagurukul.github.io/#website",
+      "url": "https://tattvagurukul.github.io/",
+      "name": "Tattva Gurukul",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://tattvagurukul.github.io/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tattvagurukul.github.io/#founder",
+      "name": "Abhinav",
+      "jobTitle": "Founder",
+      "description": "PhD researcher in Artificial Intelligence, with industry R&D experience and 2 years of teaching children.",
+      "url": "https://tattvagurukul.github.io/about.html",
+      "worksFor": {
+        "@id": "https://tattvagurukul.github.io/#organization"
+      },
+      "knowsAbout": [
+        "Mathematics",
+        "Computer programming",
+        "Artificial intelligence"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://tattvagurukul.github.io/#webpage",
+      "url": "https://tattvagurukul.github.io/",
+      "name": "Online Math, Coding & AI Classes for Kids | Tattva Gurukul",
+      "description": "Live online math, coding and AI classes for kids in Grades 1–10, one-on-one or in groups of up to 4. Aligned to US Common Core, UK and IB. Free demo class.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://tattvagurukul.github.io/#website"
+      },
+      "about": {
+        "@id": "https://tattvagurukul.github.io/#organization"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://tattvagurukul.github.io/assets/img/og-image.jpg"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the free demo work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send us a message on WhatsApp with your child's grade and subject. We agree a time, and your child joins a live demo class. Afterwards we share what we noticed and suggest a plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I need for online classes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A laptop or desktop with a webcam, a steady internet connection and headphones. Coding and AI classes need a computer rather than a phone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are groups formed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We group up to 4 children of a similar grade and level, so everyone keeps up and nobody waits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which time zones do you teach?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We teach families in the US, the UK, Canada, the UAE, Australia and India, and fix class times in your own time zone. Indian families abroad can read how our classes fit families living outside India."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which syllabus do you follow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Math follows your child's school syllabus: US Common Core, the UK National Curriculum or IB. We also go back to fill gaps from earlier grades when needed. Coding and AI are project-based, at your child's level."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you keep parents updated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every week you get a short progress update on WhatsApp: what your child learned, what to practice, and what comes next. You can reply with questions at any time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which platform do you use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your child gets one class link that stays the same every week, on Zoom or Google Meet."
+          }
+        }
+      ]
+    }
   ]
 }
 </script>

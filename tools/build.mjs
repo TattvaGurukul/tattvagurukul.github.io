@@ -7,6 +7,7 @@
  * 0. tools/build-pages.mjs: content/pages/*.md → the landing pages (<slug>/index.html).
  *    tools/build-learn.mjs: content/learn/*.md → the guides (learn/<slug>/), the hub (learn/) and learn/feed.xml.
  * 1. tools/apply-config.mjs: copies siteUrl, WhatsApp, links and settings from js/content.js into every page.
+ *    tools/build-ld.mjs: the structured data (JSON-LD) of the hand-written pages (index, about, courses, ...).
  * 2. sitemap.xml: every indexable page (no `noindex`), each with <lastmod> from git: the date of the last
  *    commit that touched it, or today if it has uncommitted changes.
  * 3. robots.txt: allow the site, keep crawlers out of the sources (content/, tools/, *.md), point to the sitemap.
@@ -27,6 +28,8 @@ process.stdout.write(run(process.execPath, ['--no-warnings', 'tools/build-learn.
 
 // 1. Settings into the pages.
 process.stdout.write(run(process.execPath, ['--no-warnings', 'tools/apply-config.mjs']) + '\n')
+// Structured data of the hand-written pages, from the settings and the finished copy.
+process.stdout.write(run(process.execPath, ['--no-warnings', 'tools/build-ld.mjs']) + '\n')
 
 const source = readFileSync(join(root, 'js/content.js'), 'utf8')
 const { CONFIG } = await import('data:text/javascript;charset=utf-8,' + encodeURIComponent(source))
