@@ -1,0 +1,87 @@
+# SEO checklist: Tattva Gurukul
+
+What to do once, what to check every time you publish, and what to look at each month. The tools mentioned
+are in `tools/` and described in `README.md`. Keywords per page are in `KEYWORDS.md`; how to add a guide is in
+`LEARN-HOWTO.md`.
+
+## 1. One-time setup (needs your accounts)
+
+- [ ] **Google Search Console:** add `https://tattvagurukul.github.io/` as a URL-prefix property, choose the
+      "HTML tag" method, put the code in `googleSiteVerification` in `js/content.js`, run `node tools/build.mjs`,
+      commit, push, wait for the deploy, press Verify.
+- [ ] **Submit the sitemap** in Search Console: `sitemap.xml`. Then use "URL inspection → Request indexing" for
+      the home page, the six landing pages and `/learn/`.
+- [ ] **Bing Webmaster Tools:** import the site from Search Console (quickest), or use `bingSiteVerification`.
+- [ ] **IndexNow:** once the site is verified in Bing, run `node tools/indexnow.mjs --all` one time.
+- [ ] **GoatCounter:** make a free account and put its code in `analyticsId`. Build, commit, push. The privacy
+      page updates itself.
+- [ ] **Instagram bio:** link to the site. Add a link to a useful guide in a post now and then.
+- [ ] **Optional:** an email address (`links.email`) and a YouTube channel (`links.youtube`) in `js/content.js`.
+      Each is added to the footer and to the structured data (`sameAs`) automatically.
+
+## 2. Every time you publish or change a page
+
+**Words**
+- [ ] One clear topic per page. The primary keyword (from `KEYWORDS.md`) in the title, the H1, the first
+      100 words, one H2 and the description. Written for parents, not for search engines.
+- [ ] Title 50–60 characters, description 140–160.
+- [ ] "Grades 1–10", never "Class 1–10". "Math" everywhere except the UK page ("Maths").
+- [ ] No em dashes (—) in visible text.
+- [ ] Only things that are true and offered today. No invented reviews, numbers, results, prices or services.
+      Not offered (don't mention): GCSE, SAT, 11+, AP, CBSE, IGCSE, Vedic/abacus, Roblox, Minecraft, C++, Java.
+- [ ] Online only: no address, no city, no offline classes.
+- [ ] At least 3 links to other pages on the site, and a link to the free demo.
+
+**Build and checks**
+- [ ] `node tools/build.mjs`: builds pages, guides, structured data, minified CSS, sitemap and robots.txt.
+- [ ] `node tools/check-links.mjs .` → "BROKEN: none".
+- [ ] `node tools/check-keywords.mjs` → every line ✓ (add new pages to its list).
+- [ ] `node tools/seo-audit.mjs` → one H1, no heading skips, JSON-LD parses.
+- [ ] Changed `css/styles.css`? Bump `?v=` in every page's stylesheet link (search for `styles.min.css?v=`).
+- [ ] Look at the page on a phone-sized window.
+
+**After pushing**
+- [ ] Wait for the GitHub Pages deploy (a minute or two), then open the live page.
+- [ ] New or important page: check its structured data at <https://validator.schema.org> and
+      <https://search.google.com/test/rich-results>.
+- [ ] `node tools/indexnow.mjs`, and "Request indexing" in Search Console for a new page.
+
+## 3. Every month (about 30 minutes)
+
+- [ ] **Search Console → Performance:** which queries bring parents? Pages with many impressions but few
+      clicks need a clearer title and description. Queries you rank 8–20 for are worth a section or a guide.
+- [ ] **Search Console → Pages:** fix anything "Not indexed" that should be indexed.
+- [ ] **Search Console → Core Web Vitals and HTTPS:** should stay "Good".
+- [ ] **GoatCounter:** most visited pages, and which pages lead to WhatsApp and "Book a demo" clicks.
+- [ ] **One new guide** for a question parents really ask you (see `LEARN-HOWTO.md`). Link to it from one or
+      two related pages.
+- [ ] **Refresh one old page:** facts still right, links still work, add what parents asked about recently.
+      Set `updated:` in a guide's front matter when you make a real change.
+
+## 4. Every few months
+
+- [ ] Lighthouse (Chrome DevTools → Lighthouse, mobile) on the home page, one landing page and one guide.
+      Targets: Performance ≥ 95, Accessibility ≥ 95, Best Practices ≥ 95, SEO 100; LCP < 2.5 s, CLS < 0.1,
+      TBT < 200 ms.
+- [ ] Check every source link in the guides still opens.
+- [ ] Review `KEYWORDS.md`: new searches parents use, pages that compete with each other for the same query.
+
+## 5. When things change
+
+- **Real reviews from parents:** with permission, put them on the page (first name or initials, child's grade,
+  country). Only then can review or rating structured data be added, and only for reviews shown on the page.
+- **A new service** (for example a new subject or grade range): update `KEYWORDS.md` first, then the courses
+  page, the relevant landing page, the FAQs and the structured data descriptions in `tools/build-ld.mjs`.
+- **A custom domain:** set `siteUrl` in `js/content.js`, run `node tools/build.mjs`, set up the domain in the
+  GitHub Pages settings, add the new domain in Search Console and Bing, submit the sitemap again. Canonicals,
+  structured data, the sitemap, robots.txt and 404 paths all follow `siteUrl`.
+- **Prices made public:** add them to `fees.html` and, only then, offers with prices in structured data.
+
+## 6. Never
+
+- Keyword stuffing, hidden text, or pages written only for search engines (such as one thin page per city).
+- Fake or bought reviews, ratings or testimonials.
+- Buying links, or link swaps with unrelated sites.
+- Copying text from other sites.
+- Renaming or deleting a page's URL without a redirect plan (GitHub Pages can't redirect on its own; keep a small
+  page at the old address that links to the new one, as `story.html` does).
