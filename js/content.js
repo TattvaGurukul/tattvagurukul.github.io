@@ -85,6 +85,16 @@ export const CONFIG = {
 
   // Visitor counts with GoatCounter (free, no cookies, no personal data). Make an account at goatcounter.com,
   // then put your code here: 'tattvagurukul' for tattvagurukul.goatcounter.com. Empty turns counting off.
-  // It counts page views and WhatsApp clicks (as events), and privacy.html then mentions it.
+  // It counts page views and a few clicks as events (see js/analytics.js), and privacy.html then mentions it.
   analyticsId: '',
+
+  // Search engine ownership checks. Google Search Console ("HTML tag" method) and Bing Webmaster Tools each
+  // give a code; put only the code here (the content="…" part). The build then adds the meta tag to the home
+  // page. REPLACE_ME or empty adds nothing.
+  googleSiteVerification: 'REPLACE_ME',
+  bingSiteVerification: 'REPLACE_ME',
+
+  // IndexNow (Bing, Yandex and others): tells search engines a page changed. The key is public by design; the
+  // file <key>.txt at the site root proves the site is yours. Send changed pages with: node tools/indexnow.mjs
+  indexNowKey: 'c5ca6de48e9d11c18b3dc1e32beaf26a',
 }

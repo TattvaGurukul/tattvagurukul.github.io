@@ -20,6 +20,7 @@ tools/build-learn.mjs       the guides: content/learn/<slug>.md → learn/<slug>
 tools/lib/site.mjs          shared header, footer, head and schema helpers for both builders
 tools/minify-css.mjs        css/styles.css (edit this) → css/styles.min.css (what pages load), run by build.mjs
 tools/build-ld.mjs          structured data (JSON-LD) for index, about, courses, fees, book, privacy (run by build.mjs)
+tools/indexnow.mjs          tells Bing and other IndexNow engines which pages changed (see "Search Console, Bing and IndexNow")
 tools/lib/md.mjs            the small Markdown renderer it uses (format described at the top of the file)
 tools/check-keywords.mjs    checks each page's main keyword placement (see KEYWORDS.md)
 content/pages/*.md          the six landing pages: edit these, never the generated <slug>/index.html
@@ -105,11 +106,29 @@ format has a fee in some currency.
 
 The site can count visits with [GoatCounter](https://www.goatcounter.com): free for small sites, no cookies,
 no personal data, so no cookie banner is needed. Make an account, pick a code (e.g. `tattvagurukul` for
-tattvagurukul.goatcounter.com) and put it in `analyticsId` in `js/content.js`. It then counts every page view
-and every WhatsApp click (as an event such as `whatsapp: Maths (courses)`, visible under "Events" on your
-GoatCounter dashboard), and `privacy.html` mentions GoatCounter by itself. Run `node tools/apply-config.mjs`
-afterwards so the privacy page is right for visitors without JavaScript too. Empty `analyticsId` turns it off and
-loads no outside script. Visits from localhost are never counted.
+tattvagurukul.goatcounter.com) and put it in `analyticsId` in `js/content.js`. It then counts every page view,
+and these clicks as events (under "Events" on your GoatCounter dashboard):
+
+- `whatsapp: Math (courses)`: a WhatsApp button, its subject, and the page;
+- `demo: cta (online-math-tutor)`: a link to the booking page, where on the page it was (header, top, body, cta,
+  footer), and the page;
+- `form: sent (book)`: the booking form sent successfully;
+- `link: instagram (home)`: Instagram, YouTube, email or the guides' RSS feed.
+
+`privacy.html` mentions GoatCounter by itself once `analyticsId` is set. Run `node tools/build.mjs` afterwards so the
+privacy page is right for visitors without JavaScript too. Empty `analyticsId` turns it off and loads no outside
+script. GoatCounter never counts visits from localhost.
+
+### Search Console, Bing Webmaster Tools and IndexNow
+
+1. **Google Search Console:** add the property `https://tattvagurukul.github.io/`, choose the "HTML tag" method,
+   and copy only the code from `content="…"` into `googleSiteVerification` in `js/content.js`. Run
+   `node tools/build.mjs`, commit, push, wait for the deploy, then press Verify. Then submit `sitemap.xml`.
+2. **Bing Webmaster Tools:** the same with `bingSiteVerification` (Bing's tag is `msvalidate.01`), or import the
+   site from Search Console.
+3. **IndexNow** (Bing and others; not Google): the key is in `indexNowKey`, and the file `<key>.txt` at the site
+   root proves the site is yours. After a push has deployed, run `node tools/indexnow.mjs` to send the pages
+   changed in the last commit (`--all` for every page, `--dry-run` to only show them).
 
 ## Replace the placeholder images
 

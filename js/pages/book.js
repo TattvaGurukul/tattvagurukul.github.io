@@ -3,6 +3,7 @@
 // Motion from transitions.dev: Error state shake (invalid fields), Success check + Toast (sent).
 import { CONFIG } from '../content.js'
 import { hasNumber, waHref, waMessage } from '../whatsapp.js'
+import { countEvent } from '../analytics.js'
 
 const SUBJECTS = { maths: 'Math', coding: 'Coding', ai: 'AI' }
 // ?format= values we accept, and the words they put in the message and the form.
@@ -114,6 +115,7 @@ function initForm(form, key, fmt, main) {
       status.textContent = "Thank you! We'll be in touch soon to fix a time."
       status.classList.add('ok')
       showToast(main, 'Thank you! Your details have been sent.')
+      countEvent('form: sent', 'Booking form sent')
     } catch {
       status.textContent = 'Sorry, that did not go through. Please message us on WhatsApp instead.'
       status.classList.add('err')

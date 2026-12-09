@@ -99,6 +99,14 @@ for (const file of files) {
     if (email) text = text.replace(/(<a\b[^>]*\sdata-link-text[^>]*>)[^<]*(<\/a>)/g, (m, open, close) => open + escapeText(email) + close)
     const shown = String(CONFIG.whatsappDisplay || '').trim()
     if (shown) text = text.replace(/(<([a-z]+)\b[^>]*\sdata-wa-text[^>]*>)[^<]*(<\/\2>)/g, (m, open, tagName, close) => open + escapeText(shown) + close)
+    // Home page: Google Search Console and Bing Webmaster Tools verification tags, only for a real code.
+    if (file === 'index.html') {
+      text = text.replace(/<meta name="(google-site-verification|msvalidate\.01)" content="[^"]*">\n/g, '')
+      const real = (v) => { const s = String(v || '').trim(); return s && s !== 'REPLACE_ME' ? s : '' }
+      const tags = [['google-site-verification', real(CONFIG.googleSiteVerification)], ['msvalidate.01', real(CONFIG.bingSiteVerification)]]
+        .filter(([, v]) => v).map(([n, v]) => `<meta name="${n}" content="${escapeAttr(v)}">\n`).join('')
+      if (tags) text = text.replace(/(<link rel="canonical"[^>]*>\n)/, `${tags}$1`)
+    }
     // 404.html: move every root path to the base path of siteUrl.
     if (file === '404.html') {
       const old = (text.match(/<meta name="tg-base" content="([^"]*)">/) || [])[1]
