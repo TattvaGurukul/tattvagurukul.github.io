@@ -86,7 +86,7 @@ export const CONFIG = {
   // Visitor counts with GoatCounter (free, no cookies, no personal data). Make an account at goatcounter.com,
   // then put your code here: 'tattvagurukul' for tattvagurukul.goatcounter.com. Empty turns counting off.
   // It counts page views and a few clicks as events (see js/analytics.js), and privacy.html then mentions it.
-  analyticsId: '',
+  analyticsId: 'tattvagurukul',
 
   // Search engine ownership checks. Google Search Console ("HTML tag" method) and Bing Webmaster Tools each
   // give a code; put only the code here (the content="…" part). The build then adds the meta tag to the home
