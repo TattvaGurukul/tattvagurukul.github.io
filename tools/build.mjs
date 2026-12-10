@@ -39,10 +39,12 @@ const siteUrl = String(CONFIG.siteUrl || '').replace(/\/+$/, '')
 
 // 2. Sitemap.
 const SKIP = new Set(['.git', 'node_modules', 'tools', 'audit', 'content'])
+// Search Console verification files (google<code>.html): served as they are, never in the sitemap.
+const VERIFY = /^google[0-9a-f]+\.html$/
 const pages = (dir) => readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => {
   const rel = dir ? `${dir}/${e.name}` : e.name
   if (e.isDirectory()) return SKIP.has(e.name) ? [] : pages(rel)
-  return e.name.endsWith('.html') && !e.name.endsWith('.tmp.html') ? [rel] : []
+  return e.name.endsWith('.html') && !e.name.endsWith('.tmp.html') && !VERIFY.test(e.name) ? [rel] : []
 })
 const today = new Date().toISOString().slice(0, 10)
 function lastmod(file) {

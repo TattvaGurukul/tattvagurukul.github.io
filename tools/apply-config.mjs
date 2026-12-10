@@ -60,10 +60,12 @@ function setHidden(tag, hide) {
 let changed = 0
 // Every .html page, including pages in folders (landing pages, /learn/), plus sitemap.xml and robots.txt.
 const SKIP = new Set(['.git', 'node_modules', 'tools', 'audit', 'content'])
+// Search Console verification files (google<code>.html) must stay byte for byte as Google issued them.
+const VERIFY = /^google[0-9a-f]+\.html$/
 const htmlFiles = (dir) => readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => {
   const rel = dir ? `${dir}/${e.name}` : e.name
   if (e.isDirectory()) return SKIP.has(e.name) ? [] : htmlFiles(rel)
-  return e.name.endsWith('.html') && !e.name.endsWith('.tmp.html') ? [rel] : []
+  return e.name.endsWith('.html') && !e.name.endsWith('.tmp.html') && !VERIFY.test(e.name) ? [rel] : []
 })
 const files = htmlFiles('').concat(['sitemap.xml', 'robots.txt', 'site.webmanifest'])
 for (const file of files) {

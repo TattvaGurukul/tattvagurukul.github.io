@@ -22,7 +22,8 @@ const walk = (d) => readdirSync(join(root, d)).flatMap((f) => {
   return statSync(join(root, p)).isDirectory() ? walk(p) : [p]
 })
 const files = walk('')
-const pages = files.filter((f) => f.endsWith('.html'))
+// Search Console verification files (google<code>.html) are not pages.
+const pages = files.filter((f) => f.endsWith('.html') && !/(^|\/)google[0-9a-f]+\.html$/.test(f))
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ')
 const attr = (tag, name) => { const m = tag.match(new RegExp(`\\s${name}="([^"]*)"`)); return m ? decode(m[1]) : null }
