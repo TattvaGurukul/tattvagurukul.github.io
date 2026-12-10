@@ -229,7 +229,7 @@ console.log('   Paste each into URL Inspection, then press "Request indexing" (a
 if (today.length) for (const p of today) console.log(`     ${p.url}    (${p.why})`)
 else console.log('     (none: no new pages and no major content changes in this publish)')
 if (later.length) console.log(`   Tomorrow (over today's limit of ${GSC_PER_DAY}):\n` + later.map((p) => `     ${p.url}    (${p.why})`).join('\n'))
-if (minor.length) console.log('   Small changes, no request needed (Google picks them up from the sitemap):\n' + minor.map((p) => `     ${p.url}    (${p.why})`).join('\n'))
+if (minor.length) console.log(`   ${minor.length} small change(s) skipped (no request needed)`)
 summary.push(`h. Search Console: ${today.length} URL(s) to request indexing${later.length ? `, ${later.length} more tomorrow` : ''}; ${minor.length} small change(s) skipped`)
 
 if (inx.ok) printSummary(true)
