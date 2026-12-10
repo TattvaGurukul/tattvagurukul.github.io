@@ -10,6 +10,34 @@ are in `tools/` and described in `README.md`. Keywords per page are in `KEYWORDS
 > / Bing Webmaster Tools. The new pages link to each other and to the original pages. Never add a link from an
 > original page to a new page: `node tools/check-original-links.mjs` checks this.
 
+## After every change
+
+Run one command after any change to the site (copy, pages, guides, styles, settings):
+
+```
+node tools/publish.mjs -m "What changed, in one line"
+```
+
+It stops at the first problem, so nothing broken goes live. In order it:
+
+1. builds everything (pages, guides, structured data, CSS, `sitemap.xml` with dates from git, `robots.txt`);
+2. runs the checks: broken links, keywords, house rules (em dashes, "Class 1–10", Math/Maths, no review or
+   address data), no visible TODO, structured data parses;
+3. confirms the original pages still don't link to the landing pages or `/learn/`;
+4. confirms the Google verification file and the IndexNow key file are there and unchanged;
+5. commits and pushes to `main`;
+6. waits for the GitHub Pages deploy, then fetches each changed file live and checks it matches;
+7. tells Bing and the other IndexNow engines which pages changed (answer 200 or 202 = accepted);
+8. prints a **GOOGLE SEARCH CONSOLE** list.
+
+**Your one manual step:** open Search Console, paste each URL from that list into **URL Inspection**, and press
+**Request indexing**. The list only has new pages and pages whose title, H1, description or a good part of the
+text changed; small edits are left out because Google finds them through the sitemap. Google allows about 10
+requests a day: if the list says "Tomorrow", do those the next day. Don't resubmit the sitemap: Google rechecks
+it by itself.
+
+`node tools/publish.mjs --check` runs only the build and the checks, without committing anything.
+
 ## 1. One-time setup (needs your accounts)
 
 - [ ] **Google Search Console:** add `https://tattvagurukul.github.io/` as a URL-prefix property, choose the

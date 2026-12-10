@@ -14,6 +14,7 @@ js/pages/fees.js, book.js   the format and currency switches; the booking page
 assets/brand/               logos and icons
 assets/img/                 photos and the social-sharing image
 assets/fonts/               Amita (wordmark), Dancing Script (signature), Fraunces, Plus Jakarta Sans as .woff2 (self-hosted) + their licences
+tools/publish.mjs           run after EVERY change: build, all checks, commit, push, live check, IndexNow, Search Console list
 tools/build.mjs             run before every commit: settings into pages, sitemap.xml (dates from git), robots.txt
 tools/build-pages.mjs       the landing pages: content/pages/<slug>.md → <slug>/index.html (run by build.mjs)
 tools/build-learn.mjs       the guides: content/learn/<slug>.md → learn/<slug>/, plus learn/index.html and learn/feed.xml (see LEARN-HOWTO.md)
@@ -28,6 +29,8 @@ tools/apply-config.mjs      the settings step of the build (see "Fill in your de
 tools/seo-audit.mjs         SEO audit of the static HTML (see SEO-AUDIT.md)
 tools/check-links.mjs       finds broken links and missing files: node tools/check-links.mjs .
 tools/check-original-links.mjs  checks the original pages don't link to the landing pages or /learn/
+tools/check-house-rules.mjs no em dashes, no "Class N", "Maths" only on the UK page, no review or address data
+tools/check-jsonld.mjs      every JSON-LD block on every page parses
 tools/lib/chrome-*.html     the header and footer of the landing pages and guides (not of the original pages)
 sitemap.xml  robots.txt  favicon.ico  site.webmanifest   (sitemap.xml and robots.txt are generated)
 ```

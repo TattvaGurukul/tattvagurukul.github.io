@@ -8,6 +8,7 @@ crumb: Where does π come from?
 category: Math
 lead: Every circle, from a coin to a planet's orbit, hides the same number: about 3.14. Children usually meet π as a button on a calculator. Here is where it really comes from, how to find it yourself with a plate and some string, and how people worked it out over 4,000 years.
 published: 2026-12-09
+updated: 2026-12-10
 subject: maths
 related:
   - mental-math-tricks-for-kids

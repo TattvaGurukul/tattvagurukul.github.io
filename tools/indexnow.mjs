@@ -4,6 +4,7 @@
  * Google does not use IndexNow; for Google, the sitemap in Search Console does this job.
  *
  *   node tools/indexnow.mjs              pages changed in the last commit (run after a push has deployed)
+ *   node tools/indexnow.mjs --since=<commit>   pages changed since that commit (tools/publish.mjs uses this)
  *   node tools/indexnow.mjs --all        every page in sitemap.xml (once, after first setting it up)
  *   node tools/indexnow.mjs --dry-run    show what would be sent, send nothing
  *
@@ -21,6 +22,7 @@ const { CONFIG } = await import('data:text/javascript;charset=utf-8,' + encodeUR
 const site = String(CONFIG.siteUrl || '').replace(/\/+$/, '')
 const key = String(CONFIG.indexNowKey || '').trim()
 const args = new Set(process.argv.slice(2))
+const since = (process.argv.find((a) => a.startsWith('--since=')) || '').slice(8) || 'HEAD~1'
 
 if (!key) { console.log('No indexNowKey in js/content.js: nothing sent.'); process.exit(0) }
 try { if (readFileSync(join(root, `${key}.txt`), 'utf8').trim() !== key) throw 0 } catch {
@@ -30,8 +32,8 @@ try { if (readFileSync(join(root, `${key}.txt`), 'utf8').trim() !== key) throw 0
 const all = [...readFileSync(join(root, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 let urls = all
 if (!args.has('--all')) {
-  // Files changed in the last commit → their page addresses, if they are in the sitemap.
-  const files = execFileSync('git', ['diff', '--name-only', 'HEAD~1', 'HEAD'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean)
+  // Files changed in the last commit (or since --since) → their page addresses, if they are in the sitemap.
+  const files = execFileSync('git', ['diff', '--name-only', since, 'HEAD'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean)
   const toUrl = (f) => `${site}/${f.replace(/(^|\/)index\.html$/, '$1')}`
   const changed = new Set(files.filter((f) => f.endsWith('.html')).map(toUrl))
   urls = all.filter((u) => changed.has(u))
